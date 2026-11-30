@@ -1,0 +1,867 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Manav Sonani | Portfolio</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root {
+    --bg: #080a0f;
+    --surface: #11151d;
+    --text: #f3f6fb;
+    --muted: #9ba6b8;
+    --blue: #78a9ff;
+    --border: rgba(255,255,255,.09);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Inter', sans-serif;
+    overflow-x: hidden;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+.container {
+    width: min(1120px, 90%);
+    margin: auto;
+}
+
+nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 24px 0;
+    border-bottom: 1px solid var(--border);
+}
+
+.logo {
+    font-family: 'Space Grotesk', sans-serif;
+    font-weight: 700;
+    font-size: 23px;
+}
+
+.logo span {
+    color: var(--blue);
+}
+
+.nav-links {
+    display: flex;
+    gap: 28px;
+    list-style: none;
+    color: var(--muted);
+    font-size: 14px;
+}
+
+.nav-links a:hover {
+    color: white;
+}
+
+/* HERO */
+
+.hero {
+    min-height: 82vh;
+    display: grid;
+    grid-template-columns: 1.2fr .8fr;
+    align-items: center;
+    gap: 55px;
+    padding: 65px 0;
+}
+
+.hero-text {
+    animation: fadeUp .9s ease both;
+}
+
+.availability {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    border: 1px solid var(--border);
+    padding: 9px 14px;
+    border-radius: 30px;
+    font-size: 12px;
+    color: var(--muted);
+    margin-bottom: 24px;
+}
+
+.dot {
+    width: 8px;
+    height: 8px;
+    background: #6be3a0;
+    border-radius: 50%;
+    box-shadow: 0 0 12px #6be3a0;
+}
+
+.hero h1 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: clamp(46px, 6vw, 76px);
+    letter-spacing: -3px;
+    line-height: 1.08;
+    margin-bottom: 20px;
+}
+
+.hero h1 span {
+    color: var(--blue);
+}
+
+.hero-text > p {
+    color: var(--muted);
+    max-width: 550px;
+    line-height: 1.9;
+    margin-bottom: 28px;
+}
+
+.hero-buttons {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.btn {
+    padding: 13px 19px;
+    border-radius: 9px;
+    font-size: 14px;
+    font-weight: 600;
+    border: 1px solid var(--border);
+    transition: .25s;
+}
+
+.btn:hover {
+    transform: translateY(-3px);
+}
+
+.primary {
+    background: var(--blue);
+    color: #08111e;
+    border-color: var(--blue);
+}
+
+.secondary:hover {
+    background: #171d29;
+}
+
+.photo-area {
+    display: flex;
+    justify-content: center;
+    position: relative;
+    animation: fadeUp 1.1s ease both;
+}
+
+.photo-glow {
+    position: absolute;
+    width: 300px;
+    height: 350px;
+    background: #3278ff;
+    filter: blur(120px);
+    opacity: .18;
+}
+
+.profile-frame {
+    width: min(350px, 100%);
+    aspect-ratio: 4 / 5;
+    border: 1px solid rgba(120,169,255,.45);
+    border-radius: 24px;
+    padding: 9px;
+    position: relative;
+    background: linear-gradient(145deg, #1c2d47, #10141c 55%, #26344a);
+    box-shadow: 0 0 50px rgba(75,130,255,.12);
+    overflow: hidden;
+}
+
+.profile-frame img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center top;
+    border-radius: 17px;
+    display: block;
+}
+
+.photo-caption {
+    position: absolute;
+    bottom: 22px;
+    left: 22px;
+    right: 22px;
+    background: rgba(8,10,15,.82);
+    backdrop-filter: blur(12px);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 14px;
+}
+
+.photo-caption strong {
+    display: block;
+    font-size: 14px;
+}
+
+.photo-caption span {
+    font-size: 12px;
+    color: var(--muted);
+}
+
+/* SECTIONS */
+
+section {
+    padding: 95px 0;
+    border-top: 1px solid var(--border);
+}
+
+.section-label {
+    color: var(--blue);
+    letter-spacing: 3px;
+    font-size: 12px;
+    margin-bottom: 14px;
+}
+
+.section-title {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: clamp(32px, 4vw, 48px);
+    letter-spacing: -1px;
+    margin-bottom: 18px;
+}
+
+.section-description {
+    color: var(--muted);
+    max-width: 650px;
+    line-height: 1.8;
+    margin-bottom: 40px;
+}
+
+/* ABOUT */
+
+.about-grid {
+    display: grid;
+    grid-template-columns: 1.3fr .7fr;
+    gap: 35px;
+}
+
+.about-text {
+    color: var(--muted);
+    line-height: 1.9;
+}
+
+.about-text p {
+    margin-bottom: 16px;
+}
+
+.info-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 15px;
+    padding: 25px;
+}
+
+.info-card h3 {
+    margin-bottom: 15px;
+}
+
+.info-card p {
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+/* SKILLS */
+
+.skills-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 15px;
+}
+
+.skill-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 13px;
+    padding: 22px;
+    transition: .25s;
+}
+
+.skill-card:hover {
+    transform: translateY(-5px);
+    border-color: rgba(120,169,255,.45);
+}
+
+.skill-icon {
+    font-size: 25px;
+    margin-bottom: 12px;
+}
+
+.skill-card h3 {
+    font-size: 15px;
+    margin-bottom: 7px;
+}
+
+.skill-card p {
+    font-size: 12px;
+    color: var(--muted);
+}
+
+/* PROJECTS */
+
+.projects-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+}
+
+.project-card {
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    overflow: hidden;
+    background: var(--surface);
+    transition: .25s;
+}
+
+.project-card:hover {
+    transform: translateY(-5px);
+    border-color: rgba(120,169,255,.4);
+}
+
+.project-art {
+    height: 210px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 65px;
+    background: radial-gradient(circle, rgba(70,120,255,.22), transparent 65%), #0c111a;
+}
+
+.project-art.green {
+    background: radial-gradient(circle, rgba(0,220,180,.16), transparent 65%), #0c111a;
+}
+
+.project-art.purple {
+    background: radial-gradient(circle, rgba(180,90,255,.18), transparent 65%), #0c111a;
+}
+
+.project-info {
+    padding: 25px;
+}
+
+.project-info h3 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 20px;
+    margin-bottom: 10px;
+}
+
+.project-info p {
+    font-size: 14px;
+    color: var(--muted);
+    line-height: 1.8;
+    margin-bottom: 18px;
+}
+
+.tags {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.tag {
+    font-size: 11px;
+    padding: 6px 10px;
+    border: 1px solid rgba(120,169,255,.18);
+    color: #b6d0ff;
+    background: rgba(120,169,255,.07);
+    border-radius: 30px;
+}
+
+/* EDUCATION */
+
+.education-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 15px;
+    padding: 28px;
+}
+
+.education-card h3 {
+    margin-bottom: 10px;
+}
+
+.education-card p {
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+.education-card .year {
+    color: var(--blue);
+    font-size: 12px;
+    margin-bottom: 12px;
+    letter-spacing: 1px;
+}
+
+/* CONTACT */
+
+.contact-box {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 45px 25px;
+    text-align: center;
+}
+
+.contact-box h2 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: clamp(30px, 5vw, 48px);
+    margin-bottom: 15px;
+}
+
+.contact-box p {
+    color: var(--muted);
+    max-width: 600px;
+    margin: 0 auto 25px;
+    line-height: 1.8;
+}
+
+footer {
+    padding: 25px 0;
+    border-top: 1px solid var(--border);
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.footer-inner {
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+/* ANIMATIONS */
+
+@keyframes fadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.reveal {
+    opacity: 0;
+    transform: translateY(25px);
+    transition: opacity .7s ease, transform .7s ease;
+}
+
+.reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* MOBILE */
+
+@media(max-width: 800px) {
+    .hero {
+        grid-template-columns: 1fr;
+        gap: 40px;
+        padding-top: 65px;
+    }
+
+    .photo-area {
+        order: -1;
+    }
+
+    .profile-frame {
+        width: min(280px, 85%);
+    }
+
+    .hero h1 {
+        font-size: clamp(43px, 11vw, 65px);
+    }
+
+    .about-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .skills-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .projects-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .nav-links {
+        gap: 14px;
+        font-size: 12px;
+    }
+
+    .nav-links li:nth-child(2) {
+        display: none;
+    }
+
+    section {
+        padding: 70px 0;
+    }
+}
+
+@media(max-width: 430px) {
+    .nav-links {
+        gap: 10px;
+    }
+
+    .nav-links li:nth-child(3) {
+        display: none;
+    }
+
+    .skills-grid {
+        gap: 10px;
+    }
+
+    .skill-card {
+        padding: 16px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<div class="container">
+<nav>
+    <a href="#" class="logo">MANAV<span>.</span></a>
+    <ul class="nav-links">
+        <li><a href="#about">About</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#contact">Contact</a></li>
+    </ul>
+</nav>
+</div>
+
+<!-- HERO -->
+<header class="container hero">
+
+    <div class="hero-text">
+        <div class="availability">
+            <span class="dot"></span>
+            Computer Engineering Student
+        </div>
+
+        <h1>Building ideas.<br><span>Creating impact.</span></h1>
+
+        <p>
+            Hi, I'm Manav Sonani — a Computer Engineering student
+            interested in software development, technology, and turning
+            ideas into meaningful projects. I'm learning, experimenting,
+            and building my skills one project at a time.
+        </p>
+
+        <div class="hero-buttons">
+            <a href="#projects" class="btn primary">Explore My Projects ↗</a>
+            <a href="#contact" class="btn secondary">Let's Connect</a>
+        </div>
+    </div>
+
+    <div class="photo-area">
+        <div class="photo-glow"></div>
+
+        <div class="profile-frame">
+            <img src="profile.jpeg" alt="Manav Sonani">
+            <div class="photo-caption">
+                <strong>Manav Sonani</strong>
+                <span>Computer Engineering · Developer in progress</span>
+            </div>
+        </div>
+    </div>
+
+</header>
+
+<!-- ABOUT -->
+<section id="about">
+<div class="container reveal">
+    <div class="section-label">01 / ABOUT ME</div>
+    <h2 class="section-title">Curious by nature.<br>Building by passion.</h2>
+
+    <div class="about-grid">
+        <div class="about-text">
+            <p>
+                I'm a Computer Engineering student who enjoys understanding
+                how technology works and exploring how ideas can become
+                useful digital solutions.
+            </p>
+            <p>
+                I'm currently strengthening my programming fundamentals,
+                learning software development, working on projects, and
+                exploring the world of Artificial Intelligence.
+            </p>
+            <p>
+                I believe growth comes from staying curious, trying things
+                out, learning from mistakes, and consistently building.
+            </p>
+        </div>
+
+        <div class="info-card">
+            <h3>Currently exploring</h3>
+            <p>
+                Programming · Software Development · Data Structures ·
+                Artificial Intelligence · New Technologies
+            </p>
+        </div>
+    </div>
+</div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+<div class="container reveal">
+    <div class="section-label">02 / SKILLS</div>
+    <h2 class="section-title">My technical toolkit.</h2>
+    <p class="section-description">
+        Technologies and concepts I'm learning and developing through
+        practice, coursework, and projects.
+    </p>
+
+   
+<div class="skills-grid">
+
+    <div class="skill-card">
+        <div class="skill-icon">⌨️</div>
+        <h3>C Programming</h3>
+        <p>Fundamentals & problem solving</p>
+    </div>
+
+    <div class="skill-card">
+        <div class="skill-icon">☕</div>
+        <h3>Java</h3>
+        <p>Learning OOP & programming logic</p>
+    </div>
+
+    <div class="skill-card">
+        <div class="skill-icon">◈</div>
+        <h3>SQL & DBMS</h3>
+        <p>Database learning & queries</p>
+    </div>
+
+    <div class="skill-card">
+        <div class="skill-icon">🌐</div>
+        <h3>HTML & CSS</h3>
+        <p>Learning web development</p>
+    </div>
+
+    <div class="skill-card">
+        <div class="skill-icon">🛠️</div>
+        <h3>VS Code</h3>
+        <p>Development environment</p>
+    </div>
+
+    <div class="skill-card">
+        <div class="skill-icon">📚</div>
+        <h3>Data Structures</h3>
+        <p>Learning algorithms & structures</p>
+    </div>
+
+    <div class="skill-card">
+        <div class="skill-icon">🤖</div>
+        <h3>AI / ML</h3>
+        <p>Exploring intelligent technologies</p>
+    </div>
+
+    <div class="skill-card">
+        <div class="skill-icon">💡</div>
+        <h3>Problem Solving</h3>
+        <p>Developing logical thinking</p>
+    </div>
+
+</div>
+
+</div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+<div class="container reveal">
+    <div class="section-label">03 / PROJECTS</div>
+    <h2 class="section-title">Ideas in progress.</h2>
+    <p class="section-description">
+        Projects, experiments, and practical work from my learning journey.
+    </p>
+
+    <div class="projects-grid">
+
+       
+<article class="project-card">
+    <div class="project-art">
+        ⛰️🌧️
+    </div>
+
+    <div class="project-info">
+        <h3>NER-LANDSAFE AI</h3>
+
+        <p>
+            An AI-powered landslide early warning and risk monitoring
+            system designed to combine environmental sensors,
+            real-time data collection, and machine learning to
+            identify potential landslide risks and support timely warnings.
+        </p>
+
+        <p>
+            <strong>My Role:</strong> Team Leader — project planning,
+            system architecture discussions, team coordination,
+            and overall project direction.
+        </p>
+
+        <div class="tags">
+            <span class="tag">AI / ML</span>
+            <span class="tag">IoT</span>
+            <span class="tag">ESP32</span>
+            <span class="tag">Sensors</span>
+            <span class="tag">Early Warning</span>
+            <span class="tag">Team Leadership</span>
+        </div>
+    </div>
+</article>
+
+
+        <article class="project-card">
+            <div class="project-art green">☕</div>
+            <div class="project-info">
+                <h3>Java Learning Projects</h3>
+                <p>
+                    Small programs and practical exercises created while
+                    learning Java, methods, object-oriented programming,
+                    and problem-solving concepts.
+                </p>
+                <div class="tags">
+                    <span class="tag">Java</span>
+                    <span class="tag">OOP</span>
+                    <span class="tag">Practice</span>
+                </div>
+            </div>
+        </article>
+
+        <article class="project-card">
+            <div class="project-art purple">⌘</div>
+            <div class="project-info">
+                <h3>Data Structures Practice</h3>
+                <p>
+                    Practicing core data structures and algorithms,
+                    including linked lists, trees, searching,
+                    sorting, and fundamental implementations in C.
+                </p>
+                <div class="tags">
+                    <span class="tag">C</span>
+                    <span class="tag">Data Structures</span>
+                    <span class="tag">Algorithms</span>
+                </div>
+            </div>
+        </article>
+
+        <article class="project-card">
+            <div class="project-art">✦</div>
+            <div class="project-info">
+                <h3>Future Builds</h3>
+                <p>
+                    I'm continuously working toward new projects that
+                    challenge my skills, expand my knowledge, and turn
+                    learning into practical experience.
+                </p>
+                <div class="tags">
+                    <span class="tag">Exploring</span>
+                    <span class="tag">Building</span>
+                </div>
+            </div>
+        </article>
+
+    </div>
+</div>
+</section>
+
+<!-- EDUCATION -->
+<section id="education">
+<div class="container reveal">
+    <div class="section-label">04 / EDUCATION</div>
+    <h2 class="section-title">My academic journey.</h2>
+
+    <div class="education-card">
+        <div class="year">B.TECH · COMPUTER ENGINEERING</div>
+        <h3>Shree Swami Atmanand Saraswati Institute of Technology</h3>
+        <p>Surat, Gujarat, India</p>
+        <p>Building my foundation in computer engineering, programming,
+           databases, data structures, and emerging technologies.</p>
+    </div>
+</div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+<div class="container reveal">
+    <div class="section-label">05 / CONTACT</div>
+
+ 
+<div class="contact-box">
+    <div class="section-label">OPEN TO CONNECTIONS</div>
+
+    <h2>Let's build something<br><span style="color:var(--blue)">meaningful.</span></h2>
+
+    <p>
+        I'm on a journey of learning, building, and exploring technology.
+        If you're a developer, student, tech enthusiast, or someone with
+        an interesting idea, I'd love to connect and learn together.
+    </p>
+
+    <div class="hero-buttons" style="justify-content:center;">
+        <a href="#projects" class="btn primary">Explore My Work ↗</a>
+        <a href="#about" class="btn secondary">Get to Know Me</a>
+    </div>
+
+    <p style="margin-top:22px;font-size:12px;">
+        Direct contact links will be added soon.
+    </p>
+</div>
+
+</div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+<div class="container footer-inner">
+    <p>© 2026 Manav Sonani</p>
+    <p>Built with curiosity and a passion for learning.</p>
+</div>
+</footer>
+
+<script>
+const revealElements = document.querySelectorAll('.reveal');
+
+const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+        if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+            observer.unobserve(entry.target);
+        }
+    });
+}, { threshold: 0.12 });
+
+revealElements.forEach(element => observer.observe(element));
+</script>
+
+</body>
+</html>
