@@ -565,6 +565,66 @@ body{background:radial-gradient(ellipse at 80% 0%,#202b48,transparent 35%),#080a
     .project-info, .contact-box { padding: 20px; }
     .footer-inner { justify-content: space-between; }
 }
+/* Portrait and project previews */
+.hero {padding:64px 0 76px;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:4%}
+.hero h1 {font-size:clamp(52px,6.7vw,88px);line-height:1.04}
+.hero h1 span {font:italic 1.07em Georgia,serif;letter-spacing:-.065em}
+.hero-text>p {max-width:490px}
+.inline {color:var(--blue);text-decoration:underline;text-underline-offset:4px;font-weight:600}
+.hero-buttons .btn,.contact-links .btn,.shortcuts a {border-radius:32px;display:inline-flex;align-items:center;justify-content:center;min-height:44px}
+.secondary:hover,.shortcuts a:hover,.contact-links .btn:not(.primary):hover {background:#e2eee7;color:#183a32}
+.photo-area {isolation:isolate;background:radial-gradient(#638d782f 1px,transparent 1.3px) center/15px 15px}
+.photo-area::after {content:"";position:absolute;inset:4% 11% -1%;border:1px solid var(--blue);border-radius:49% 49% 46% 46%;transform:rotate(14deg);z-index:-1}
+.profile-frame {width:74%;aspect-ratio: .88;padding:0;border:0;border-radius:48% 48% 44% 44%;box-shadow:none}
+.profile-frame img {border-radius:0}
+.spark {position:absolute;width:19%;right:7%;top:2%;transform:rotate(12deg)}
+.location {position:absolute;bottom:4%;left:3%;background:white;border-radius:28px;padding:11px 18px;font-size:14px;font-weight:600;box-shadow:0 6px 28px #16333120;transform:rotate(-5deg)}
+.location span {font-size:22px;vertical-align:middle;color:var(--blue);margin-right:6px}
+#projects,#skills,#playground {background:color-mix(in srgb,var(--bg),white 58%)}
+.project-card:first-child .doom-art {padding:28px 12px;background:radial-gradient(#236d5124 1px,transparent 1.5px) center/16px 16px,#dcefe4}
+.project-info {align-self:center}
+.project-info .plain {font-size:17px;color:var(--text);font-weight:600;line-height:1.45}
+.project-info .inline {display:inline-block;margin-bottom:16px}
+.focus-game {background:white;letter-spacing:normal;font:14px Inter,sans-serif;width:min(300px,100%);padding:18px;border-radius:22px;box-shadow:0 10px 30px #13593f18;text-align:center}
+.focus-top {display:flex;justify-content:space-between;gap:6px}
+#choices {display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:14px 0}
+#choices button {border:0;border-radius:12px;min-height:44px;background:#eef5f1;cursor:pointer;display:grid;place-items:center}
+#choices button:hover {background:#d5e9df}
+#choices span {width:22px;height:22px;background:#176b59}
+#feedback,#sort-note {font-size:13px;line-height:1.4}
+#again {margin-top:10px}
+.project-card:nth-child(2) .project-art {background:linear-gradient(#dceaf9,#e6f4ec)}
+.project-art.green {background:#fff0d8}
+.project-card:last-child .project-art {background:#f9e6e0}
+.project-art svg>rect:first-of-type {stroke:none}
+.sort-demo {background:#eee9fa;flex-direction:column;gap:10px;color:#534773}
+#bars {display:flex;align-items:end;gap:5px;height:90px}
+#bars span {width:24px;border-radius:6px 6px 0 0;background:#8066ba;transition:height .15s}
+.sort-demo button,.contact-links button {background:white;color:var(--text);font-family:inherit}
+.shortcuts,.contact-links {display:flex;gap:10px;flex-wrap:wrap;margin:22px 0}
+.shortcuts a {border:1px solid var(--border);padding:10px 16px;background:white;color:var(--blue);font-size:14px;font-weight:600}
+.contact-links {justify-content:center}
+#copy-result {overflow-wrap:anywhere;min-height:1.5em}
+.lab-panel h3[id],#doombreak {scroll-margin-top:40px}
+@media(max-width:800px){
+ .hero {grid-template-columns:1fr;gap:32px;padding:34px 0 46px}
+ .photo-area {width:min(100%,400px);margin:auto}
+ .hero h1 {font-size:clamp(42px,12vw,74px)}
+ .hero-text>p {margin-bottom:18px}
+ .availability {margin-bottom:16px}
+ .shortcuts {gap:6px}
+ .shortcuts a {font-size:13px;padding:8px 10px}
+}
+@media(max-width:550px){
+ .hero h1 br {display:initial}
+ .hero h1 span {display:inline}
+ .hero-buttons .btn:last-child {padding:12px;border:1px solid var(--border)}
+ .hero-text .hero-buttons .btn:last-child {border:0;padding-left:4px}
+ .photo-area {width:min(92%,325px)}
+ .location {font-size:12px;padding:6px 12px}
+ .focus-game {padding:14px}
+}
+#choices button:disabled {opacity:.5;cursor:default}
 </style>
 </head>
 
@@ -575,10 +635,11 @@ body{background:radial-gradient(ellipse at 80% 0%,#202b48,transparent 35%),#080a
 <nav>
     <a href="#top" class="logo">MANAV<span>.</span></a>
     <ul class="nav-links">
+        <li><a href="#projects">Projects</a></li>
         <li><a href="#about">About</a></li>
         <li><a href="#skills">Skills</a></li>
-        <li><a href="#projects">Projects</a></li>
-        <li><a href="#playground">Playground</a></li><li><a href="#contact">Contact</a></li>
+        <li><a href="#playground">Playground</a></li>
+        <li><a href="#contact">Contact</a></li>
     </ul>
 </nav>
 </div>
@@ -587,48 +648,159 @@ body{background:radial-gradient(ellipse at 80% 0%,#202b48,transparent 35%),#080a
 <header class="container hero">
 
     <div class="hero-text">
-        <div class="availability">
-            <span class="dot"></span>
-            Computer Engineering Student
+        <div class="availability"><span class="dot"></span>Computer Engineering Student</div>
+        <h1>Hi, I’m <br>Manav <span>Sonani</span></h1>
+        <p>I build tools for everyday problems. <a class="inline" href="#doombreak">DoomBreak</a> turns the urge to keep scrolling into a quick brain game.</p>
+        <div class="hero-buttons">
+            <a href="#projects" class="btn primary">Explore projects ↓</a>
+            <a href="#contact" class="btn secondary">Get in touch</a><a class="btn secondary" href="#playground">Play ↓</a>
         </div>
+    </div>
 
-        <div class="hero-kicker">MANAV SONANI · PERSONAL PORTFOLIO</div><h1>Building ideas.<br><span>Creating impact.</span></h1>
+    <div class="photo-area">
+        <div class="profile-frame">
+            <img src="profile.jpeg" alt="Manav Sonani" width="1254" height="1254" fetchpriority="high">
+        </div>
+        <div class="location"><span aria-hidden="true">⌖</span> Surat, Gujarat, India</div>
+        <svg class="spark" viewBox="0 0 100 100" aria-hidden="true">
+          <g stroke="#f3ac34" stroke-width="10"><path transform="rotate(0 50 50)" d="M50 3V97"/><path transform="rotate(30 50 50)" d="M50 3V97"/><path transform="rotate(60 50 50)" d="M50 3V97"/><path transform="rotate(90 50 50)" d="M50 3V97"/><path transform="rotate(120 50 50)" d="M50 3V97"/><path transform="rotate(150 50 50)" d="M50 3V97"/></g>
+        </svg>
+    </div>
+
+</header>
+
+<!-- PROJECTS -->
+<section id="projects">
+<div class="container reveal">
+    <div class="section-label">01 / PROJECTS</div>
+    <h2 class="section-title">Things I’m building.</h2>
+    <p class="section-description">
+        Try a focus challenge, explore a landslide warning concept, or sort a set of numbers.
+    </p>
+
+    <div class="projects-grid">
+    <article class="project-card" id="doombreak">
+        <div class="project-art doom-art">
+            <div class="focus-game">
+                <div class="focus-top"><strong>Spot the odd one</strong><span id="score">0 / 5</span></div>
+                <div id="choices" aria-label="Choose the different symbol" role="group"></div>
+                <div id="feedback" role="status">Tap the shape that stands out.</div>
+                <button hidden id="again" class="btn primary">Play again ↻</button>
+            </div>
+        </div>
+        <div class="project-info"><div class="section-label">LIVE PROJECT · FOCUS TOOL</div><h3>DoomBreak</h3><p>A web experiment designed to interrupt endless scrolling with short brain-training activities.</p><p><strong>My approach:</strong> Exploring AI-assisted development to turn an everyday problem into an interactive experience.</p><div class="hero-buttons"><a class="btn primary" href="https://manavsonani0707.github.io/doombreak/">Launch DoomBreak ↗</a><a class="btn secondary" href="https://github.com/manavsonani0707/doombreak">Source code ↗</a></div></div></article>
+
+       
+<article class="project-card">
+    <div class="project-art">
+        <svg viewBox="0 0 320 210" aria-hidden="true"><defs><pattern id="grid-land" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" fill="none" stroke="#90b5dd" opacity=".12"/></pattern></defs><rect width="320" height="210" fill="url(#grid-land)"/><path d="M0 180 L90 55 L150 135 L215 38 L320 180Z" fill="#25465e" stroke="#8dbdff" stroke-width="2"/><path d="M0 185 H320 M55 150 L105 115 L150 150 L215 100 L270 140" stroke="#8ef5cb" fill="none" stroke-dasharray="5 6"/><circle cx="215" cy="100" r="8" fill="#8ef5cb"/></svg>
+    </div>
+
+    <div class="project-info">
+        <h3>NER-LANDSAFE AI</h3>
+        <p class="plain">Could a hillside give people an early sign of danger?</p>
 
         <p>
+            An AI-powered landslide early warning and risk monitoring
+            system designed to combine environmental sensors,
+            real-time data collection, and machine learning to
+            identify potential landslide risks and support timely warnings.
+        </p>
+
+        <p>
+            <strong>My Role:</strong> Team Leader — project planning,
+            system architecture discussions, team coordination,
+            and overall project direction.
+        </p>
+
+        <div class="tags">
+            <span class="tag">AI / ML</span>
+            <span class="tag">IoT</span>
+            <span class="tag">ESP32</span>
+            <span class="tag">Sensors</span>
+            <span class="tag">Early Warning</span>
+            <span class="tag">Team Leadership</span>
+        </div>
+    </div>
+</article>
+
+
+        <article class="project-card">
+            <div class="project-art green"><svg viewBox="0 0 320 210" aria-hidden="true"><defs><pattern id="grid-java" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" fill="none" stroke="#90b5dd" opacity=".12"/></pattern></defs><rect width="320" height="210" fill="url(#grid-java)"/><rect x="50" y="40" width="220" height="135" rx="12" fill="#152a32" stroke="#66e5ba"/><path d="M75 70 H245 M75 94 H180 M75 118 H220 M75 142 H150" stroke="#66e5ba" stroke-width="5" stroke-linecap="round"/></svg></div>
+            <div class="project-info">
+                <h3>Java Learning Projects</h3>
+                <p class="plain">How do you split a big problem into smaller steps you can reuse?</p>
+                <p>
+                    Small programs and practical exercises created while
+                    learning Java, methods, object-oriented programming,
+                    and problem-solving concepts.
+                </p>
+                <div class="tags">
+                    <span class="tag">Java</span>
+                    <span class="tag">OOP</span>
+                    <span class="tag">Practice</span>
+                </div>
+            </div>
+        </article>
+
+        <article class="project-card">
+            <div class="project-art sort-demo">
+                <div id="bars" aria-hidden="true"></div>
+                <button class="btn" id="sort">Sort the bars →</button>
+                <span id="sort-note" role="status">Put the shortest bar first.</span>
+            </div>
+            <div class="project-info">
+                <h3>Data Structures Practice</h3>
+                <p>
+                    Practicing core data structures and algorithms,
+                    including linked lists, trees, searching,
+                    sorting, and fundamental implementations in C.
+                </p>
+                <div class="tags">
+                    <span class="tag">C</span>
+                    <span class="tag">Data Structures</span>
+                    <span class="tag">Algorithms</span>
+                </div>
+            </div>
+        </article>
+
+        <article class="project-card">
+            <div class="project-art"><svg viewBox="0 0 320 210" aria-hidden="true"><defs><pattern id="grid-future" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" fill="none" stroke="#90b5dd" opacity=".12"/></pattern></defs><rect width="320" height="210" fill="url(#grid-future)"/><path d="M160 25 L235 105 L160 185 L85 105 Z M160 55 L205 105 L160 155 L115 105 Z" fill="none" stroke="#82b5ff" stroke-width="2"/><circle cx="160" cy="105" r="12" fill="#a4f5df"/></svg></div>
+            <div class="project-info">
+                <h3>Future Builds</h3>
+                <p class="plain">What’s one small thing you wish an app could do for you?</p>
+                <a class="inline" href="mailto:manavsonani0707@gmail.com?subject=Project%20idea">Send me an idea ↗</a>
+                <p>
+                    I'm continuously working toward new projects that
+                    challenge my skills, expand my knowledge, and turn
+                    learning into practical experience.
+                </p>
+                <div class="tags">
+                    <span class="tag">Exploring</span>
+                    <span class="tag">Building</span>
+                </div>
+            </div>
+        </article>
+
+    </div>
+</div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+<div class="container reveal">
+    <div class="section-label">02 / ABOUT ME</div>
+    <h2 class="section-title">Building ideas.<br>Creating impact.</h2>
+
+    <div class="about-grid">
+        <div class="about-text">        <p>
             Hi, I'm Manav Sonani — a Computer Engineering student
             interested in software development, technology, and turning
             ideas into meaningful projects. I'm learning, experimenting,
             and building my skills one project at a time.
         </p>
 
-        <div class="hero-buttons">
-            <a href="#projects" class="btn primary">Explore My Projects ↓</a>
-            <a href="#contact" class="btn secondary">Let's Connect</a><a class="btn secondary" href="#playground">Try the playground ↓</a>
-        </div>
-    </div>
 
-    <div class="photo-area">
-        <div class="photo-glow"></div>
-
-        <div class="profile-frame">
-            <img src="profile.jpeg" alt="Manav Sonani">
-            <div class="photo-caption">
-                <strong>Manav Sonani</strong>
-                <span>Computer Engineering · Developer in progress</span>
-            </div>
-        </div>
-    </div>
-
-</header>
-
-<!-- ABOUT -->
-<section id="about">
-<div class="container reveal">
-    <div class="section-label">01 / ABOUT ME</div>
-    <h2 class="section-title">Curious by nature.<br>Building by passion.</h2>
-
-    <div class="about-grid">
-        <div class="about-text">
             <p>
                 I'm a Computer Engineering student who enjoys understanding
                 how technology works and exploring how ideas can become
@@ -659,7 +831,7 @@ body{background:radial-gradient(ellipse at 80% 0%,#202b48,transparent 35%),#080a
 <!-- SKILLS -->
 <section id="skills">
 <div class="container reveal">
-    <div class="section-label">02 / SKILLS</div>
+    <div class="section-label">03 / SKILLS</div>
     <h2 class="section-title">My technical toolkit.</h2>
     <p class="section-description">
         Technologies and concepts I'm learning and developing through
@@ -722,105 +894,6 @@ body{background:radial-gradient(ellipse at 80% 0%,#202b48,transparent 35%),#080a
 </div>
 </section>
 
-<!-- PROJECTS -->
-<section id="projects">
-<div class="container reveal">
-    <div class="section-label">03 / PROJECTS</div>
-    <h2 class="section-title">Ideas in progress.</h2>
-    <p class="section-description">
-        Projects, experiments, and practical work from my learning journey.
-    </p>
-
-    <div class="projects-grid"><article class="project-card"><div class="project-art doom-art"><svg viewBox="0 0 320 210" aria-hidden="true"><defs><pattern id="grid-doom" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" fill="none" stroke="#90b5dd" opacity=".12"/></pattern></defs><rect width="320" height="210" fill="url(#grid-doom)"/><circle cx="160" cy="105" r="80" fill="none" stroke="#7cf3c4" stroke-dasharray="3 9"/><circle cx="160" cy="105" r="60" fill="none" stroke="#7cf3c4" opacity=".4"/><path d="M170 30 L110 112 H153 L140 180 L211 88 H165 Z" fill="#86ffcf"/></svg></div><div class="project-info"><div class="section-label">LIVE PROJECT</div><h3>DoomBreak</h3><p>A web experiment designed to interrupt endless scrolling with short brain-training activities.</p><p><strong>My approach:</strong> Exploring AI-assisted development to turn an everyday problem into an interactive experience.</p><div class="hero-buttons"><a class="btn primary" href="https://manavsonani0707.github.io/doombreak/">Launch DoomBreak ↗</a><a class="btn secondary" href="https://github.com/manavsonani0707/doombreak">Source code ↗</a></div></div></article>
-
-       
-<article class="project-card">
-    <div class="project-art">
-        <svg viewBox="0 0 320 210" aria-hidden="true"><defs><pattern id="grid-land" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" fill="none" stroke="#90b5dd" opacity=".12"/></pattern></defs><rect width="320" height="210" fill="url(#grid-land)"/><path d="M0 180 L90 55 L150 135 L215 38 L320 180Z" fill="#25465e" stroke="#8dbdff" stroke-width="2"/><path d="M0 185 H320 M55 150 L105 115 L150 150 L215 100 L270 140" stroke="#8ef5cb" fill="none" stroke-dasharray="5 6"/><circle cx="215" cy="100" r="8" fill="#8ef5cb"/></svg>
-    </div>
-
-    <div class="project-info">
-        <h3>NER-LANDSAFE AI</h3>
-
-        <p>
-            An AI-powered landslide early warning and risk monitoring
-            system designed to combine environmental sensors,
-            real-time data collection, and machine learning to
-            identify potential landslide risks and support timely warnings.
-        </p>
-
-        <p>
-            <strong>My Role:</strong> Team Leader — project planning,
-            system architecture discussions, team coordination,
-            and overall project direction.
-        </p>
-
-        <div class="tags">
-            <span class="tag">AI / ML</span>
-            <span class="tag">IoT</span>
-            <span class="tag">ESP32</span>
-            <span class="tag">Sensors</span>
-            <span class="tag">Early Warning</span>
-            <span class="tag">Team Leadership</span>
-        </div>
-    </div>
-</article>
-
-
-        <article class="project-card">
-            <div class="project-art green"><svg viewBox="0 0 320 210" aria-hidden="true"><defs><pattern id="grid-java" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" fill="none" stroke="#90b5dd" opacity=".12"/></pattern></defs><rect width="320" height="210" fill="url(#grid-java)"/><rect x="50" y="40" width="220" height="135" rx="12" fill="#152a32" stroke="#66e5ba"/><path d="M75 70 H245 M75 94 H180 M75 118 H220 M75 142 H150" stroke="#66e5ba" stroke-width="5" stroke-linecap="round"/></svg></div>
-            <div class="project-info">
-                <h3>Java Learning Projects</h3>
-                <p>
-                    Small programs and practical exercises created while
-                    learning Java, methods, object-oriented programming,
-                    and problem-solving concepts.
-                </p>
-                <div class="tags">
-                    <span class="tag">Java</span>
-                    <span class="tag">OOP</span>
-                    <span class="tag">Practice</span>
-                </div>
-            </div>
-        </article>
-
-        <article class="project-card">
-            <div class="project-art purple"><svg viewBox="0 0 320 210" aria-hidden="true"><defs><pattern id="grid-data" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" fill="none" stroke="#90b5dd" opacity=".12"/></pattern></defs><rect width="320" height="210" fill="url(#grid-data)"/><path d="M160 50 L85 110 M160 50 L235 110 M85 110 L50 165 M85 110 L120 165 M235 110 L200 165 M235 110 L270 165" stroke="#b89bff" stroke-width="2"/><circle cx="160" cy="50" r="14" fill="#29234b" stroke="#b89bff" stroke-width="2"/><circle cx="85" cy="110" r="14" fill="#29234b" stroke="#b89bff" stroke-width="2"/><circle cx="235" cy="110" r="14" fill="#29234b" stroke="#b89bff" stroke-width="2"/><circle cx="50" cy="165" r="14" fill="#29234b" stroke="#b89bff" stroke-width="2"/><circle cx="120" cy="165" r="14" fill="#29234b" stroke="#b89bff" stroke-width="2"/><circle cx="200" cy="165" r="14" fill="#29234b" stroke="#b89bff" stroke-width="2"/><circle cx="270" cy="165" r="14" fill="#29234b" stroke="#b89bff" stroke-width="2"/></svg></div>
-            <div class="project-info">
-                <h3>Data Structures Practice</h3>
-                <p>
-                    Practicing core data structures and algorithms,
-                    including linked lists, trees, searching,
-                    sorting, and fundamental implementations in C.
-                </p>
-                <div class="tags">
-                    <span class="tag">C</span>
-                    <span class="tag">Data Structures</span>
-                    <span class="tag">Algorithms</span>
-                </div>
-            </div>
-        </article>
-
-        <article class="project-card">
-            <div class="project-art"><svg viewBox="0 0 320 210" aria-hidden="true"><defs><pattern id="grid-future" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" fill="none" stroke="#90b5dd" opacity=".12"/></pattern></defs><rect width="320" height="210" fill="url(#grid-future)"/><path d="M160 25 L235 105 L160 185 L85 105 Z M160 55 L205 105 L160 155 L115 105 Z" fill="none" stroke="#82b5ff" stroke-width="2"/><circle cx="160" cy="105" r="12" fill="#a4f5df"/></svg></div>
-            <div class="project-info">
-                <h3>Future Builds</h3>
-                <p>
-                    I'm continuously working toward new projects that
-                    challenge my skills, expand my knowledge, and turn
-                    learning into practical experience.
-                </p>
-                <div class="tags">
-                    <span class="tag">Exploring</span>
-                    <span class="tag">Building</span>
-                </div>
-            </div>
-        </article>
-
-    </div>
-</div>
-</section>
-
 <!-- EDUCATION -->
 <section id="education">
 <div class="container reveal">
@@ -837,7 +910,8 @@ body{background:radial-gradient(ellipse at 80% 0%,#202b48,transparent 35%),#080a
 </div>
 </section>
 
-<section id="playground"><div class="container"><div class="section-label">05 / INTERACTIVE LAB</div><h2 class="section-title">Small steps. Real progress.</h2><p class="section-description">Take a break, try a small challenge, or test your reflexes.</p><div class="lab-grid"><article class="lab-panel"><h3>The daily 1% club ∞</h3><p id="daily-date"></p><button class="btn" id="prev-year">← Year</button> <strong id="year-label"></strong> <button class="btn" id="next-year">Year →</button><div class="heat-scroll"><div id="heat" class="heat" role="img" aria-label="Daily activity calendar"></div></div><p class="lab-note">Grey: none · Light green: 1 task · Green: 2 · Deep green: 3. Faded dots before your first visit are decorative examples, not real activity.</p><div class="lab-metrics"><div><strong id="lab-streak">0</strong><small>Day streak</small></div><div><strong id="lab-total">0</strong><small>Days complete</small></div><div><strong id="lab-count">0</strong><small>Tasks done</small></div></div><div id="daily-tasks"></div><p id="daily-progress" role="status"></p><p class="lab-note" id="storage-note">Progress stays in this browser. No account needed.</p></article><article class="lab-panel"><h3>Reaction lab</h3><p>Start, wait for green, then tap as quickly as you can.</p><button id="reaction" class="game-target">Start test</button><p id="reaction-result" role="status">Your result will appear here.</p><h3>Developer notes</h3><p>Built with HTML, CSS and JavaScript. The calendar uses local dates and browser storage; the reaction game uses a monotonic timer.</p><a class="btn secondary" href="https://github.com/manavsonani0707/manav-portfolio">Explore the code ↗</a></article></div><details class="lab-disclosure"><summary>Explore more — games, terminal and themes</summary><div class="extra-grid"><article class="lab-panel"><h3>Memory circuit</h3><p>Find all six matching pairs.</p><div id="memory-board" class="memory-board"></div><p id="memory-status" role="status"></p><button class="btn" id="memory-reset">New round</button></article><article class="lab-panel"><h3>Logic sprint</h3><p>Find the missing number.</p><h2 id="logic-question"></h2><div id="logic-options" class="logic-options"></div><p id="logic-status" role="status"></p><button class="btn" id="logic-next">Next puzzle →</button></article><article class="lab-panel"><h3>Developer terminal</h3><p>Explore my universe with commands.</p><div id="terminal-output" class="terminal" role="status">MANAV OS / visitor shell
+<section id="playground"><div class="container"><div class="section-label">05 / INTERACTIVE LAB</div><h2 class="section-title">Take a play break.</h2><p class="section-description">Take a break, try a small challenge, or test your reflexes.</p><div class="shortcuts"><a href="#daily">Daily challenge ↓</a><a href="#reflex">Reaction test ↓</a><a href="#memory">Memory game ↓</a><a href="#logic">Number puzzle ↓</a></div>
+<div class="lab-grid"><article class="lab-panel"><h3 id="daily">The daily 1% club ∞</h3><p id="daily-date"></p><button class="btn" id="prev-year">← Year</button> <strong id="year-label"></strong> <button class="btn" id="next-year">Year →</button><div class="heat-scroll"><div id="heat" class="heat" role="img" aria-label="Daily activity calendar"></div></div><p class="lab-note">Grey: none · Light green: 1 task · Green: 2 · Deep green: 3. Faded dots before your first visit are decorative examples, not real activity.</p><div class="lab-metrics"><div><strong id="lab-streak">0</strong><small>Day streak</small></div><div><strong id="lab-total">0</strong><small>Days complete</small></div><div><strong id="lab-count">0</strong><small>Tasks done</small></div></div><div id="daily-tasks"></div><p id="daily-progress" role="status"></p><p class="lab-note" id="storage-note">Progress stays in this browser. No account needed.</p></article><article class="lab-panel"><h3 id="reflex">Reaction lab</h3><p>Start, wait for green, then tap as quickly as you can.</p><button id="reaction" class="game-target">Start test</button><p id="reaction-result" role="status">Your result will appear here.</p><h3>Developer notes</h3><p>Built with HTML, CSS and JavaScript. The calendar uses local dates and browser storage; the reaction game uses a monotonic timer.</p><a class="btn secondary" href="https://github.com/manavsonani0707/manav-portfolio">Explore the code ↗</a></article></div><details class="lab-disclosure"><summary>Explore more — games, terminal and themes</summary><div class="extra-grid"><article class="lab-panel"><h3 id="memory">Memory circuit</h3><p>Find all six matching pairs.</p><div id="memory-board" class="memory-board"></div><p id="memory-status" role="status"></p><button class="btn" id="memory-reset">New round</button></article><article class="lab-panel"><h3 id="logic">Logic sprint</h3><p>Find the missing number.</p><h2 id="logic-question"></h2><div id="logic-options" class="logic-options"></div><p id="logic-status" role="status"></p><button class="btn" id="logic-next">Next puzzle →</button></article><article class="lab-panel"><h3>Developer terminal</h3><p>Explore my universe with commands.</p><div id="terminal-output" class="terminal" role="status">MANAV OS / visitor shell
 Type help to explore.</div><form id="terminal-form" class="terminal-input"><input id="terminal-command" aria-label="Terminal command" placeholder="help" autocomplete="off"><button class="btn">Run</button></form></article><article class="lab-panel"><h3>Choose your atmosphere</h3><p>Choose your visual atmosphere.</p><div class="theme-row"><button class="btn" data-vibe-choice="blue">Studio</button><button class="btn" data-vibe-choice="violet">Lavender</button><button class="btn" data-vibe-choice="mint">Sage</button></div><p>Your choice stays on this browser.</p></article></div></details><div class="journey"><article><h3>01 / Foundations</h3><p>C, Java, databases and data structures.</p></article><article><h3>02 / Team engineering</h3><p>Leading NER-LANDSAFE AI project planning and coordination.</p></article><article><h3>03 / Building for people</h3><p>Exploring AI-assisted development through DoomBreak.</p></article></div></div></section><!-- CONTACT -->
 <section id="contact">
 <div class="container reveal">
@@ -860,7 +934,7 @@ Type help to explore.</div><form id="terminal-form" class="terminal-input"><inpu
         <a href="#about" class="btn secondary">Get to Know Me</a>
     </div>
 
-    <p style="margin-top:22px;font-size:12px;">
+    <div class="contact-links">
      <a href="mailto:manavsonani0707@gmail.com" class="btn primary">
     ✉️ Email Me
 </a>
@@ -868,9 +942,10 @@ Type help to explore.</div><form id="terminal-form" class="terminal-input"><inpu
 
 <a href="https://github.com/manavsonani0707" class="btn" target="_blank">GitHub ↗</a>
 
-    </p>
+    <button class="btn" id="copy-email">Copy email</button>
+    </div>
+    <div id="copy-result" role="status"></div>
 </div>
-
 </div>
 </section>
 
@@ -907,5 +982,112 @@ viewport.scrollLeft=current ? current.getBoundingClientRect().left-heat.getBound
 function render(){const now=new Date(),k=key(now);lastDay=k;$('daily-date').textContent=now.toLocaleDateString(undefined,{dateStyle:'full'});const tasks=$('daily-tasks');tasks.replaceChildren();const values=state.days[k]||[false,false,false];pools.forEach((pool,i)=>{const label=document.createElement('label');label.className='task';const input=document.createElement('input');input.type='checkbox';input.checked=!!values[i];input.onchange=()=>{if(key(new Date())!==k){render();return;}values[i]=input.checked;state.days[k]=values;save();progress();calendar();};label.append(input,document.createTextNode(pool[hash(k+':'+i)%pool.length]));tasks.append(label);});progress();calendar();}function progress(){const complete=k=>(state.days[k]||[]).filter(Boolean).length===3;let d=new Date(),streak=0;if(!complete(key(d)))d.setDate(d.getDate()-1);while(complete(key(d))){streak++;d.setDate(d.getDate()-1);}$('lab-streak').textContent=streak;$('lab-total').textContent=Object.keys(state.days).filter(complete).length;$('lab-count').textContent=Object.values(state.days).reduce((n,v)=>n+v.filter(Boolean).length,0);const n=(state.days[key(new Date())]||[]).filter(Boolean).length;$('daily-progress').textContent=n===3?'3 / 3 · Daily mission complete!':n+' / 3 tasks complete';}$('prev-year').onclick=()=>{if(year>1900){year--;calendar();}};$('next-year').onclick=()=>{if(year<new Date().getFullYear()){year++;calendar();}};render();setInterval(()=>{if(key(new Date())!==lastDay){year=new Date().getFullYear();render();}},1000);let mode='idle',timer,start;const button=$('reaction'),result=$('reaction-result');button.onclick=()=>{if(mode==='idle'){mode='wait';button.textContent='Wait…';timer=setTimeout(()=>{mode='ready';button.className='game-target ready';button.textContent='TAP NOW';start=performance.now();},1200+Math.random()*3000);}else if(mode==='wait'){clearTimeout(timer);result.textContent='Too early. Try again.';reset();}else{result.textContent='Reaction time: '+Math.round(performance.now()-start)+' ms';reset();}};function reset(){mode='idle';button.className='game-target';button.textContent='Try again';}document.addEventListener('visibilitychange',()=>{if(document.hidden&&mode!=='idle'){clearTimeout(timer);reset();}});})();
 </script><script>
 (()=>{const $=id=>document.getElementById(id);let first=null,busy=false,moves=0,pairs=0,timer;function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}function status(){$('memory-status').textContent=pairs===6?'Circuit complete! '+moves+' moves.':moves+' moves · '+pairs+'/6 pairs';}function reset(){clearTimeout(timer);first=null;busy=false;moves=0;pairs=0;const board=$('memory-board');board.replaceChildren();shuffle(['◆','●','▲','★','✚','☾'].flatMap(x=>[x,x])).forEach((symbol,i)=>{const b=document.createElement('button');b.textContent='?';b.setAttribute('aria-label','Hidden card '+(i+1));b.onclick=()=>{if(busy||b===first||b.disabled)return;b.textContent=symbol;b.setAttribute('aria-label',symbol);if(!first){first=b;return;}moves++;const a=first;first=null;if(a.textContent===symbol){pairs++;for(const c of [a,b]){c.disabled=true;c.className='matched';}status();}else{busy=true;status();timer=setTimeout(()=>{for(const c of [a,b]){c.textContent='?';c.setAttribute('aria-label','Hidden card '+(Array.from(board.children).indexOf(c)+1));}busy=false;},750);}};board.append(b);});status();}$('memory-reset').onclick=reset;reset();let score=0,round=0;function puzzle(){const start=1+Math.floor(Math.random()*12),step=2+Math.floor(Math.random()*8),mult=2+Math.floor(Math.random()*2),seq=Array.from({length:5},(_,i)=>round%2?start*mult**i:start+step*i),answer=seq.pop();$('logic-question').textContent=seq.join(' · ')+' · ?';$('logic-options').replaceChildren();$('logic-status').textContent='Score: '+score+'/'+round;shuffle([answer,answer+step,answer+step+1,answer-1]).forEach(v=>{const b=document.createElement('button');b.className='btn';b.textContent=v;b.onclick=()=>{round++;if(v===answer)score++;$('logic-status').textContent=(v===answer?'Correct! ':'Answer: '+answer+'. ')+'Score: '+score+'/'+round;for(const c of $('logic-options').children)c.disabled=true;};$('logic-options').append(b);});}$('logic-next').onclick=puzzle;puzzle();const commands={help:'Commands: about, projects, skills, lab, contact, clear, secret',about:'Manav Sonani — Computer Engineering student.',projects:'DoomBreak · NER-LANDSAFE AI · Java · Data Structures',skills:'C · Java · SQL · HTML/CSS · AI exploration',lab:'You are in the interactive lab.',contact:'Use the contact section to connect.',secret:'Curiosity is the real superpower.'};$('terminal-form').onsubmit=e=>{e.preventDefault();const c=$('terminal-command').value.trim().toLowerCase();$('terminal-output').textContent=c==='clear'?'':Object.prototype.hasOwnProperty.call(commands,c)?'> '+c+'\n'+commands[c]:'Unknown command. Type help.';$('terminal-command').value='';};function theme(v){if(!['blue','violet','mint'].includes(v))v='blue';document.body.dataset.vibe=v;document.querySelectorAll('[data-vibe-choice]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.vibeChoice===v)));try{localStorage.setItem('manav-vibe',v);}catch(e){}}let v='blue';try{v=localStorage.getItem('manav-vibe')||v;}catch(e){}theme(v);document.querySelectorAll('[data-vibe-choice]').forEach(b=>b.onclick=()=>theme(b.dataset.vibeChoice));function scroll(){const max=document.documentElement.scrollHeight-innerHeight;$('scroll-meter').style.width=(max>0?Math.min(100,scrollY/max*100):0)+'%';}addEventListener('scroll',scroll,{passive:true});scroll();})();
-</script></body>
+</script>
+<script>
+(() => {
+  const byId = id => document.getElementById(id);
+  const board = byId('choices');
+  const feedback = byId('feedback');
+  const shapes = ['circle', 'square', 'diamond', 'triangle'];
+  let score = 0;
+  for (let i = 0; i < 12; i++) {
+    const tile = document.createElement('button');
+    tile.append(document.createElement('span'));
+    board.append(tile);
+  }
+  function round() {
+    const common = score % shapes.length;
+    const odd = (common + 1 + Math.floor(Math.random() * 3)) % shapes.length;
+    const target = Math.floor(Math.random() * 12);
+    Array.from(board.children).forEach((tile, i) => {
+      const shape = i === target ? odd : common;
+      tile.setAttribute('aria-label', shapes[shape] + ', tile ' + (i+1));
+      tile.firstChild.style.cssText = ['border-radius:50%', '', 'transform:rotate(45deg);width:18px;height:18px','clip-path:polygon(50% 0,100% 100%,0 100%)'][shape];
+      tile.onclick = () => {
+        if (i !== target) {
+          feedback.textContent = 'Look for a different outline. Try again!';
+          return;
+        }
+        byId('score').textContent = (++score) + ' / 5';
+        if (score === 5) {
+          for (const tile of board.children) tile.disabled = true;
+          feedback.textContent = 'Five out of five! Take a screen break.';
+          byId('again').hidden = false;
+          byId('again').focus({preventScroll:true});
+        } else {
+          feedback.textContent = 'Nice! Round ' + (score+1) + ' of 5.';
+          round();
+        }
+      };
+    });
+  }
+  byId('again').onclick = () => {
+    score = 0;
+    byId('score').textContent = '0 / 5';
+    for (const tile of board.children) tile.disabled = false;
+    byId('again').hidden = true;
+    feedback.textContent = 'Tap the shape that stands out.';
+    round();
+    board.firstChild.focus({preventScroll:true});
+  };
+  round();
+
+  const bars = byId('bars');
+  const values = [6,3,7,2,5,1,4];
+  values.forEach(() => bars.append(document.createElement('span')));
+  function draw() {
+    values.forEach((n,i) => bars.children[i].style.height = (12*n)+'px');
+  }
+  draw();
+  let sorted = false;
+  byId('sort').onclick = async function() {
+    if (sorted) {
+      for (let i=values.length-1;i>0;i--) {
+        const j=Math.floor(Math.random()*i);
+        [values[i],values[j]]=[values[j],values[i]];
+      }
+      this.textContent='Sort the bars →';
+      byId('sort-note').textContent='Put the shortest bar first.';
+    } else {
+      this.disabled=true;
+      this.textContent='Sorting…';
+      byId('sort-note').textContent='Swapping neighbors that are out of order.';
+      const animate = !matchMedia('(prefers-reduced-motion: reduce)').matches;
+      for (let end=values.length-1;end>0;end--) {
+        for (let i=0;i<end;i++) {
+          if (values[i]>values[i+1]) {
+            [values[i],values[i+1]]=[values[i+1],values[i]];
+            draw();
+            if (animate) await new Promise(resolve => setTimeout(resolve,210));
+          }
+        }
+      }
+      this.textContent='Shuffle ↻';
+      this.disabled=false;
+      byId('sort-note').textContent='Shortest to tallest. That’s bubble sort!';
+    }
+    sorted=!sorted;
+    draw();
+  };
+
+  function showGame() {
+    if (['#memory','#logic'].includes(location.hash)) {
+      document.querySelector('.lab-disclosure').open=true;
+      document.querySelector(location.hash).scrollIntoView();
+    }
+  }
+  window.addEventListener('hashchange',showGame);
+  showGame();
+  byId('copy-email').onclick = async () => {
+    const address = document.querySelector('a[href^="mailto:"]:not([href*="?"])').href.slice(7);
+    try {
+      await navigator.clipboard.writeText(address);
+      byId('copy-result').textContent = 'Copied ' + address;
+    } catch {
+      byId('copy-result').textContent = address;
+    }
+  };
+})();
+</script>
+</body>
 </html>
