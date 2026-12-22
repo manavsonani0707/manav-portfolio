@@ -657,6 +657,32 @@ body{background:radial-gradient(ellipse at 80% 0%,#202b48,transparent 35%),#080a
 }
 #choices button:disabled {opacity:.5;cursor:default}
 </style>
+<style>
+#rating {
+  --r-accent:var(--blue);--r-on:white;--r-empty:#d4ddd9;color:var(--text);
+  position:relative; isolation:isolate; overflow:hidden; box-sizing:border-box;
+  width:min(680px,94%); margin:24px auto 36px; padding:32px 10px 24px;
+  border-radius:24px; border:1px solid var(--border); text-align:center;
+  background:radial-gradient(ellipse at top,color-mix(in srgb,var(--tone) 12%,transparent),transparent 75%),var(--surface);
+  scroll-margin:30px;
+}
+#rating .r-label {font:700 11px/1.4 system-ui;letter-spacing:.19em;color:var(--r-accent)}
+#rating h2 {font:700 clamp(23px,5vw,32px)/1.2 'Space Grotesk',system-ui;letter-spacing:-.04em;margin:9px 0}
+#rating p {font-size:14px;line-height:1.5;color:var(--muted);margin:0 auto;max-width:94%}
+#rating .r-track {display:flex;justify-content:center;margin:18px auto 12px;width:min(100%,300px)}
+#rating label {display:grid;place-items:center;width:10%;min-height:50px;cursor:pointer;margin:0;padding:0}
+#rating input {position:absolute;width:1px;height:1px;opacity:0}
+#rating svg {display:block;width:100%;height:auto;fill:var(--r-empty);overflow:hidden;transition:fill .14s}
+#rating .lit svg {fill:var(--tone)}
+#rating label:focus-within:has(:focus-visible) {outline:2px solid var(--r-accent);border-radius:6px}
+#rating .r-result {font-size:18px;font-weight:700;line-height:1.5}
+#rating .r-actions:not([hidden]) {display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px;margin-top:14px}
+#rating .r-actions a,#rating .r-actions button {font:600 14px/1.4 system-ui;cursor:pointer;padding:12px 15px;border:none;border-radius:30px}
+#rating .r-actions a {background:var(--r-accent);color:var(--r-on);text-decoration:none}
+#rating .r-actions button {background:transparent;color:inherit;text-decoration:underline;text-underline-offset:4px}
+#rating .r-note {font-size:12px;margin-top:14px}
+#rating .r-spark {position:absolute;color:var(--tone);pointer-events:none;font-size:18px;line-height:1;margin:-9px}
+</style>
 </head>
 
 <body id="top"><div id="scroll-meter" aria-hidden="true"></div>
@@ -981,6 +1007,113 @@ Type help to explore.</div><form id="terminal-form" class="terminal-input"><inpu
 </section>
 
 <!-- FOOTER -->
+<aside id="rating" aria-labelledby="rating-title">
+  <div class="r-label">YOUR FEEDBACK</div>
+  <h2 id="rating-title">Rate my portfolio</h2>
+  <p>Tap the left half for half a star, the right for a full star.</p>
+  <div class="r-track" role="radiogroup" aria-labelledby="rating-title"></div>
+  <div class="r-result" role="status"></div>
+  <div class="r-actions" hidden>
+    <a>Send rating by email ↗</a>
+    <button type="button">Clear</button>
+  </div>
+  <p class="r-note">Your score stays in this browser unless you email it to Manav.</p>
+</aside>
+<script>
+(() => {
+  const root = document.getElementById('rating');
+  const track = root.querySelector('.r-track');
+  const result = root.querySelector('.r-result');
+  const actions = root.querySelector('.r-actions');
+  const key = 'rating:Manav Sonani’s portfolio:v1';
+  const messages = ['Very disappointing','Disappointing','Needs work','Below expectations',
+    'Mixed feelings','Good','Very good','Great','Almost perfect','Loved it!'];
+  const colors = ['#ef7373','#ff865c','#ff954b','#edac38','#f7be32',
+    '#42bc90','#23b4c0','#6999ff','#bb85f7','#ffb31a'];
+  const effects = ['·','○','◇','+','✧','✦','❋','✴','♥','★'];
+  let score = 0;
+  try {
+    const saved = Number(localStorage.getItem(key));
+    if (Number.isInteger(saved) && saved >= 1 && saved <= 10) score = saved;
+  } catch {}
+
+  function paint(n) {
+    root.style.setProperty('--tone', colors[n-1] || 'var(--r-accent)');
+    Array.from(track.children).forEach((label,i) => label.classList.toggle('lit', i < n));
+  }
+
+  function display() {
+    paint(score);
+    result.textContent = score ? (score/2) + ' / 5  ·  ' + messages[score-1] : 'Choose your rating';
+    actions.hidden = !score;
+    if (score) {
+      const subject = 'Manav Sonani’s portfolio — ' + (score/2) + ' out of 5';
+      actions.querySelector('a').href = 'mailto:manavsonani0707@gmail.com?subject=' +
+        encodeURIComponent(subject) + '&body=' + encodeURIComponent('I rated Manav Sonani’s portfolio ' +
+        (score/2) + '/5. ' + messages[score-1] + '\n\nMy feedback: ');
+    }
+  }
+
+  function celebrate(n, target) {
+    if (!target.animate || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    result.getAnimations().forEach(a => a.cancel());
+    result.animate([{transform:'translateY(5px)',opacity:.4},{transform:'none',opacity:1}],{duration:320});
+    root.querySelectorAll('.r-spark').forEach(el => el.remove());
+    for (let i=0; i<n+4; i++) {
+      const particle = document.createElement('span');
+      particle.className = 'r-spark';
+      particle.setAttribute('aria-hidden','true');
+      particle.textContent = effects[n-1];
+      root.append(particle);
+      particle.style.left = (target.offsetLeft + target.offsetWidth/2) + 'px';
+      particle.style.top = (target.offsetTop + target.offsetHeight/2) + 'px';
+      const angle = Math.PI * (1.1 + .8*i/(n+3));
+      const distance = 25 + n*4 + (i%3)*9;
+      const x = Math.cos(angle)*distance;
+      const y = Math.sin(angle)*distance;
+      particle.animate([
+        {transform:'scale(.3)',opacity:0},
+        {transform:'translate('+x+'px,'+y+'px) rotate('+n*15+'deg)',opacity:1,offset:.58},
+        {transform:'translate('+x*1.3+'px,'+(y+12)+'px) scale(.5)',opacity:0}
+      ],{duration:490+n*30,easing:'ease-out'}).onfinish = () => particle.remove();
+    }
+  }
+
+  function save(n) {
+    score = n;
+    try {
+      if (n) localStorage.setItem(key, String(n));
+      else localStorage.removeItem(key);
+    } catch {
+      root.querySelector('.r-note').textContent = 'Storage unavailable. You can still email your score.';
+    }
+    display();
+  }
+
+  for (let n=1; n<=10; n++) {
+    const half = document.createElement('label');
+    const input = document.createElement('input');
+    input.type = 'radio';
+    input.name = 'visitor-rating';
+    input.value = n/2;
+    input.checked = n === score;
+    input.setAttribute('aria-label', (n/2) + ' out of 5, ' + messages[n-1]);
+    half.append(input);
+    half.insertAdjacentHTML('beforeend','<svg aria-hidden="true" viewBox="'+(n%2 ? 0 : 24)+' 0 24 48"><path d="M24 3 30.6 16.7 46 18.9 34.8 29.6 37.5 45 24 37.6 10.5 45 13.2 29.6 2 18.9 17.4 16.7Z"/></svg>');
+    half.addEventListener('pointerenter', e => { if(e.pointerType==='mouse') paint(n); });
+    input.addEventListener('change', () => { save(n); celebrate(n,half); });
+    track.append(half);
+  }
+  track.addEventListener('pointerleave', () => paint(score));
+  actions.querySelector('button').onclick = () => {
+    track.querySelectorAll('input').forEach(input => input.checked=false);
+    save(0);
+    track.querySelector('input').focus({preventScroll:true});
+  };
+  display();
+})();
+</script>
+
 <footer>
 <div class="container footer-inner">
     <p>© 2026 Manav Sonani</p>
