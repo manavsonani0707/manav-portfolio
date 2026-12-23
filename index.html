@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -42,1215 +41,780 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
 
 <style>
-:root {
-    --bg: #080a0f;
-    --surface: #11151d;
-    --text: #f3f6fb;
-    --muted: #9ba6b8;
-    --blue: #78a9ff;
-    --border: rgba(255,255,255,.09);
-}
-
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-}
-
-html {
-    scroll-behavior: smooth;
-}
-
-body {
-    background: var(--bg);
-    color: var(--text);
-    font-family: 'Inter', sans-serif;
-    overflow-x: hidden;
-}
-
-a {
-    color: inherit;
-    text-decoration: none;
-}
-
-.container {
-    width: min(1120px, 90%);
-    margin: auto;
-}
-
-nav {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: 24px 0;
-    border-bottom: 1px solid var(--border);
-}
-
-.logo {
-    font-family: 'Space Grotesk', sans-serif;
-    font-weight: 700;
-    font-size: 23px;
-}
-
-.logo span {
-    color: var(--blue);
-}
-
-.nav-links {
-    display: flex;
-    gap: 28px;
-    list-style: none;
-    color: var(--muted);
-    font-size: 14px;
-}
-
-.nav-links a:hover {
-    color: white;
-}
-
-/* HERO */
-
-.hero {
-    min-height: 82vh;
-    display: grid;
-    grid-template-columns: 1.2fr .8fr;
-    align-items: center;
-    gap: 55px;
-    padding: 65px 0;
-}
-
-.hero-text {
-    animation: fadeUp .9s ease both;
-}
-
-.availability {
-    display: inline-flex;
-    align-items: center;
-    gap: 9px;
-    border: 1px solid var(--border);
-    padding: 9px 14px;
-    border-radius: 30px;
-    font-size: 12px;
-    color: var(--muted);
-    margin-bottom: 24px;
-}
-
-.dot {
-    width: 8px;
-    height: 8px;
-    background: #6be3a0;
-    border-radius: 50%;
-    box-shadow: 0 0 12px #6be3a0;
-}
-
-.hero h1 {
-    font-family: 'Space Grotesk', sans-serif;
-    font-size: clamp(46px, 6vw, 76px);
-    letter-spacing: -3px;
-    line-height: 1.08;
-    margin-bottom: 20px;
-}
-
-.hero h1 span {
-    color: var(--blue);
-}
-
-.hero-text > p {
-    color: var(--muted);
-    max-width: 550px;
-    line-height: 1.9;
-    margin-bottom: 28px;
-}
-
-.hero-buttons {
-    display: flex;
-    gap: 12px;
-    flex-wrap: wrap;
-}
-
-.btn {
-    padding: 13px 19px;
-    border-radius: 9px;
-    font-size: 14px;
-    font-weight: 600;
-    border: 1px solid var(--border);
-    transition: .25s;
-}
-
-.btn:hover {
-    transform: translateY(-3px);
-}
-
-.primary {
-    background: var(--blue);
-    color: #08111e;
-    border-color: var(--blue);
-}
-
-.secondary:hover {
-    background: #171d29;
-}
-
-.photo-area {
-    display: flex;
-    justify-content: center;
-    position: relative;
-    animation: fadeUp 1.1s ease both;
-}
-
-.photo-glow {
-    position: absolute;
-    width: 300px;
-    height: 350px;
-    background: #3278ff;
-    filter: blur(120px);
-    opacity: .18;
-}
-
-.profile-frame {
-    width: min(350px, 100%);
-    aspect-ratio: 4 / 5;
-    border: 1px solid rgba(120,169,255,.45);
-    border-radius: 24px;
-    padding: 9px;
-    position: relative;
-    background: linear-gradient(145deg, #1c2d47, #10141c 55%, #26344a);
-    box-shadow: 0 0 50px rgba(75,130,255,.12);
-    overflow: hidden;
-}
-
-.profile-frame img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    object-position: center top;
-    border-radius: 17px;
-    display: block;
-}
-
-.photo-caption {
-    position: absolute;
-    bottom: 22px;
-    left: 22px;
-    right: 22px;
-    background: rgba(8,10,15,.82);
-    backdrop-filter: blur(12px);
-    border: 1px solid var(--border);
-    border-radius: 12px;
-    padding: 14px;
-}
-
-.photo-caption strong {
-    display: block;
-    font-size: 14px;
-}
-
-.photo-caption span {
-    font-size: 12px;
-    color: var(--muted);
-}
-
-/* SECTIONS */
-
-section {
-    padding: 95px 0;
-    border-top: 1px solid var(--border);
-}
-
-.section-label {
-    color: var(--blue);
-    letter-spacing: 3px;
-    font-size: 12px;
-    margin-bottom: 14px;
-}
-
-.section-title {
-    font-family: 'Space Grotesk', sans-serif;
-    font-size: clamp(32px, 4vw, 48px);
-    letter-spacing: -1px;
-    margin-bottom: 18px;
-}
-
-.section-description {
-    color: var(--muted);
-    max-width: 650px;
-    line-height: 1.8;
-    margin-bottom: 40px;
-}
-
-/* ABOUT */
-
-.about-grid {
-    display: grid;
-    grid-template-columns: 1.3fr .7fr;
-    gap: 35px;
-}
-
-.about-text {
-    color: var(--muted);
-    line-height: 1.9;
-}
-
-.about-text p {
-    margin-bottom: 16px;
-}
-
-.info-card {
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: 15px;
-    padding: 25px;
-}
-
-.info-card h3 {
-    margin-bottom: 15px;
-}
-
-.info-card p {
-    color: var(--muted);
-    font-size: 14px;
-    line-height: 1.8;
-}
-
-/* SKILLS */
-
-.skills-grid {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 15px;
-}
-
-.skill-card {
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: 13px;
-    padding: 22px;
-    transition: .25s;
-}
-
-.skill-card:hover {
-    transform: translateY(-5px);
-    border-color: rgba(120,169,255,.45);
-}
-
-.skill-icon {
-    font-size: 25px;
-    margin-bottom: 12px;
-}
-
-.skill-card h3 {
-    font-size: 15px;
-    margin-bottom: 7px;
-}
-
-.skill-card p {
-    font-size: 12px;
-    color: var(--muted);
-}
-
-/* PROJECTS */
-
-.projects-grid {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 20px;
-}
-
-.project-card {
-    border: 1px solid var(--border);
-    border-radius: 16px;
-    overflow: hidden;
-    background: var(--surface);
-    transition: .25s;
-}
-
-.project-card:hover {
-    transform: translateY(-5px);
-    border-color: rgba(120,169,255,.4);
-}
-
-.project-art {
-    height: 210px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 65px;
-    background: radial-gradient(circle, rgba(70,120,255,.22), transparent 65%), #0c111a;
-}
-
-.project-art.green {
-    background: radial-gradient(circle, rgba(0,220,180,.16), transparent 65%), #0c111a;
-}
-
-.project-art.purple {
-    background: radial-gradient(circle, rgba(180,90,255,.18), transparent 65%), #0c111a;
-}
-
-.project-info {
-    padding: 25px;
-}
-
-.project-info h3 {
-    font-family: 'Space Grotesk', sans-serif;
-    font-size: 20px;
-    margin-bottom: 10px;
-}
-
-.project-info p {
-    font-size: 14px;
-    color: var(--muted);
-    line-height: 1.8;
-    margin-bottom: 18px;
-}
-
-.tags {
-    display: flex;
-    gap: 8px;
-    flex-wrap: wrap;
-}
-
-.tag {
-    font-size: 11px;
-    padding: 6px 10px;
-    border: 1px solid rgba(120,169,255,.18);
-    color: #b6d0ff;
-    background: rgba(120,169,255,.07);
-    border-radius: 30px;
-}
-
-/* EDUCATION */
-
-.education-card {
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: 15px;
-    padding: 28px;
-}
-
-.education-card h3 {
-    margin-bottom: 10px;
-}
-
-.education-card p {
-    color: var(--muted);
-    font-size: 14px;
-    line-height: 1.8;
-}
-
-.education-card .year {
-    color: var(--blue);
-    font-size: 12px;
-    margin-bottom: 12px;
-    letter-spacing: 1px;
-}
-
-/* CONTACT */
-
-.contact-box {
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: 20px;
-    padding: 45px 25px;
-    text-align: center;
-}
-
-.contact-box h2 {
-    font-family: 'Space Grotesk', sans-serif;
-    font-size: clamp(30px, 5vw, 48px);
-    margin-bottom: 15px;
-}
-
-.contact-box p {
-    color: var(--muted);
-    max-width: 600px;
-    margin: 0 auto 25px;
-    line-height: 1.8;
-}
-
-footer {
-    padding: 25px 0;
-    border-top: 1px solid var(--border);
-    color: var(--muted);
-    font-size: 12px;
-}
-
-.footer-inner {
-    display: flex;
-    justify-content: space-between;
-    gap: 15px;
-    flex-wrap: wrap;
-}
-
-/* ANIMATIONS */
-
-@keyframes fadeUp {
-    from {
-        opacity: 0;
-        transform: translateY(25px);
-    }
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
-}
-
-.reveal {
-    opacity: 0;
-    transform: translateY(25px);
-    transition: opacity .7s ease, transform .7s ease;
-}
-
-.reveal.visible {
-    opacity: 1;
-    transform: translateY(0);
-}
-
-/* MOBILE */
-
-@media(max-width: 800px) {
-    .hero {
-        grid-template-columns: 1fr;
-        gap: 40px;
-        padding-top: 65px;
-    }
-
-    .photo-area {
-        order: -1;
-    }
-
-    .profile-frame {
-        width: min(280px, 85%);
-    }
-
-    .hero h1 {
-        font-size: clamp(43px, 11vw, 65px);
-    }
-
-    .about-grid {
-        grid-template-columns: 1fr;
-    }
-
-    .skills-grid {
-        grid-template-columns: repeat(2, 1fr);
-    }
-
-    .projects-grid {
-        grid-template-columns: 1fr;
-    }
-
-    .nav-links {
-        gap: 14px;
-        font-size: 12px;
-    }
-
-    .nav-links li:nth-child(2) {
-        display: none;
-    }
-
-    section {
-        padding: 70px 0;
-    }
-}
-
-@media(max-width: 430px) {
-    .nav-links {
-        gap: 10px;
-    }
-
-    .nav-links li:nth-child(3) {
-        display: none;
-    }
-
-    .skills-grid {
-        gap: 10px;
-    }
-
-    .skill-card {
-        padding: 16px;
-    }
-}
-</style>
-<style>
-body{background:radial-gradient(ellipse at 80% 0%,#202b48,transparent 35%),#080a0f}.project-card,.skill-card,.info-card{background:linear-gradient(145deg,#192131,#10141c)}.project-art{background-image:repeating-linear-gradient(90deg,transparent 0 31px,#ffffff08 32px),radial-gradient(ellipse,#263e65,#10141c)}.doom-art{color:#9df5c4;font:700 42px 'Space Grotesk',sans-serif;letter-spacing:-2px}.lab-grid{display:grid;grid-template-columns:1.5fr 1fr;gap:18px}.lab-panel{padding:24px;border:1px solid var(--border);border-radius:16px;background:var(--surface);min-width:0}.lab-panel p{color:var(--muted);line-height:1.6;margin:12px 0}.lab-panel button{cursor:pointer;color:var(--text);background:#202b3b;font:inherit}.heat-scroll{overflow:auto;padding:12px 0}.heat{display:grid;grid-template-rows:repeat(7,10px);grid-auto-flow:column;grid-auto-columns:10px;gap:4px;width:max-content}.cell{border-radius:50%;background:#050609}.cell[data-level="1"]{background:#21513b}.cell[data-level="2"]{background:#329b62}.cell[data-level="3"]{background:#7bf9ac;box-shadow:0 0 7px #7bf9ac99}.cell[data-demo="true"]{opacity:.45}.cell.today{outline:1px solid white;outline-offset:2px}.task{display:flex;gap:10px;align-items:center;padding:12px 0;border-bottom:1px solid var(--border)}.task input{accent-color:#7bf9ac;width:18px;height:18px}.game-target{width:100%;min-height:130px;border:1px solid var(--border);border-radius:12px;margin:12px 0}.game-target.ready{background:#21764b}.lab-note{font-size:12px}.reveal{opacity:1;transform:none}.contact-box .btn{display:inline-block;margin:4px}.nav-links{flex-wrap:wrap}button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid #9df5c4;outline-offset:3px}@media(max-width:800px){.lab-grid{grid-template-columns:1fr}.nav-links{justify-content:flex-end}}@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
-</style><style>
-:root{--blue:#9bc5ff;--accent:#8af4c7}body{background:radial-gradient(ellipse at 80% 5%,#233c55,transparent 35%),#080a0f}body[data-vibe="violet"]{--blue:#c7afff;--accent:#e4baff;background:radial-gradient(ellipse at 80% 5%,#432b65,transparent 35%),#080a0f}body[data-vibe="mint"]{--blue:#8af4c7;--accent:#8af4c7;background:radial-gradient(ellipse at 80% 5%,#17483d,transparent 35%),#080a0f}.container{width:min(1200px,92%)}nav{flex-wrap:wrap;gap:12px;padding:16px 0}.nav-links{gap:14px}.nav-links li:nth-child(n){display:list-item}.hero h1{font-size:clamp(44px,7vw,92px);letter-spacing:-.065em}.hero h1 span{background:linear-gradient(100deg,var(--blue),var(--accent));background-clip:text;color:transparent}.hero-kicker{font:12px monospace;letter-spacing:.18em;color:var(--accent);margin-bottom:18px}.profile-frame{box-shadow:0 20px 80px #0009}.photo-area:before{content:"";position:absolute;inset:-24px 0;border:1px dashed #9bc5ff44;border-radius:50%;pointer-events:none}.project-card:first-child{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr}.project-card:first-child .project-art{height:100%;min-height:260px}.project-art svg{width:100%;height:100%;max-height:260px}.project-info{padding:30px}.project-info h3{font-size:25px}.extra-grid,.journey{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:20px}.journey{grid-template-columns:repeat(3,minmax(0,1fr))}.journey article{padding:22px;background:var(--surface);border-top:2px solid var(--accent);border-radius:0 0 16px 16px}.journey p{color:var(--muted);line-height:1.7;margin-top:10px}.memory-board{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:16px 0}.memory-board button{aspect-ratio:1.2;border:1px solid #405675;border-radius:10px;font-size:24px}.memory-board button.matched{background:#174b3b;color:#a4f5df}.logic-options,.theme-row{display:flex;flex-wrap:wrap;gap:8px;margin:15px 0}.lab-metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:16px 0}.lab-metrics div{padding:10px;border:1px solid var(--border);border-radius:10px;background:#0a101a}.lab-metrics strong{display:block;font-size:23px;color:var(--accent)}.lab-metrics small{font-size:11px;color:var(--muted)}.lab-panel button:disabled{opacity:.55;cursor:default}.terminal{background:#080e17;border:1px solid var(--border);padding:18px;border-radius:12px;font:13px/1.8 monospace;color:var(--accent);white-space:pre-wrap;min-height:110px}.terminal-input{display:flex;gap:8px;margin-top:10px}.terminal-input input{min-width:0;flex:1;background:#080e17;color:var(--text);border:1px solid var(--border);padding:12px;border-radius:8px;font:inherit}#scroll-meter{pointer-events:none;position:fixed;top:0;left:0;height:3px;background:var(--accent);z-index:100;width:0}.btn{cursor:pointer}.theme-row button[aria-pressed=true]{border-color:var(--accent)}.contact-box{background:radial-gradient(ellipse at 50% 0%,#263c52,#101722 70%)}@media(max-width:800px){.project-card:first-child,.extra-grid,.journey{grid-template-columns:1fr}.photo-area:before{display:none}.hero{min-height:auto}}@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
-</style><style>
-:root{--bg:#f7f6f2;--surface:#fff;--text:#172b2a;--muted:#526461;--blue:#176b59;--accent:#176b59;--border:#dce4de}body,body[data-vibe="blue"]{background:#f7f6f2;color:var(--text)}body[data-vibe="violet"]{--bg:#f7f3fa;--blue:#704b94;--accent:#704b94;background:var(--bg)}body[data-vibe="mint"]{--bg:#eff7f1;--blue:#176b59;--accent:#176b59;background:var(--bg)}nav{border-bottom:1px solid var(--border);padding:18px 0}.nav-links a:hover{color:var(--blue)}.logo{letter-spacing:-1px}.container{width:min(1120px,90%)}.hero{min-height:68vh;gap:64px;padding:72px 0}.hero h1{font-size:clamp(46px,6.2vw,80px);letter-spacing:-.06em;line-height:1.03}.hero h1 span{background:none;color:var(--blue)}.hero-kicker,.section-label{color:var(--blue);letter-spacing:.15em;font-weight:600}.hero-text>p{font-size:17px;line-height:1.8}.availability{background:#e8f1eb;color:#285b48;border:0}.dot{background:#2d8a60;box-shadow:none}.primary{background:var(--blue);border-color:var(--blue);color:white}.secondary,.btn{border-color:#cbd8d1}.secondary:hover{background:#e5eee8}.btn:hover{transform:translateY(-2px)}.photo-area:before,.photo-glow{display:none}.profile-frame{background:white;border:1px solid var(--border);box-shadow:0 20px 50px #263b3020;border-radius:120px 120px 22px 22px;padding:10px}.profile-frame img{border-radius:110px 110px 15px 15px}.photo-caption{background:#fffffff2;color:var(--text);border:0;backdrop-filter:none}.photo-caption span{color:var(--muted)}section{padding:78px 0}.section-title{font-size:clamp(32px,4.5vw,52px)}.project-card,.skill-card,.info-card,.education-card,.lab-panel,.journey article{background:white;border:1px solid var(--border);box-shadow:0 4px 18px #253c2d08;border-radius:18px}.project-card:hover,.skill-card:hover{border-color:#83a99a;box-shadow:0 12px 30px #253c2d12}.project-card:first-child{grid-template-columns:1fr 1fr}.project-art,.project-art.green,.project-art.purple{background:#e7eee9;color:#176b59}.project-art svg{filter:none}.project-art svg path,.project-art svg circle,.project-art svg rect{stroke:#347c6a}.project-art svg path[fill="#86ffcf"]{fill:#347c6a}.project-art svg rect[fill="#152a32"]{fill:#c7e1d5}.project-art svg circle[fill="#29234b"]{fill:#d9e5f0}.project-art svg path[fill="#25465e"]{fill:#a7c7b8}.tag{color:#285b48;background:#edf4ef;border-color:#dce8df}.skill-icon{font-size:22px}.contact-box{background:#e6efe8;border-color:#d0dfd4}.lab-panel button,.lab-panel .btn{background:#f0f5f1;color:#173d31;border:1px solid #cbded1}.lab-panel button:hover{background:#e2eee5}.lab-panel .game-target.ready{background:#23784e;color:white}.memory-board button.matched{background:#d1eddb;color:#176b59}.lab-metrics div{background:#f4f7f3}.lab-metrics strong{color:var(--blue)}.terminal{background:#edf3ef;color:#245b48}.terminal-input input{background:white;color:var(--text);border-color:var(--border)}.cell{background:#e1e5e1}.cell[data-level="1"]{background:#9bc7a8}.cell[data-level="2"]{background:#51a66d}.cell[data-level="3"]{background:#197343;box-shadow:0 0 6px #19734355}.cell.today{outline-color:#176b59}.cell[data-demo="true"]{opacity:.45}.journey article{border-top:3px solid var(--accent)}.lab-intro{display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap}.lab-disclosure{margin-top:22px}.lab-disclosure summary{cursor:pointer;font-weight:600;padding:16px 20px;background:#e6efe8;border-radius:12px;color:#245b48}.lab-disclosure[open] summary{margin-bottom:18px}.hero-note{font-size:12px;color:var(--muted);margin-top:22px}.nav-links{gap:18px}.nav-links li:nth-child(n){display:list-item}@media(max-width:800px){.hero{grid-template-columns:1fr;gap:32px;padding:42px 0}.photo-area{order:0}.profile-frame{width:min(280px,90%)}.project-card:first-child{grid-template-columns:1fr}.nav-links{gap:10px}.hero h1{font-size:clamp(42px,10vw,64px)}section{padding:54px 0}.lab-panel{padding:16px}.lab-metrics div{padding:7px}.lab-metrics strong{font-size:19px}}@media(max-width:430px){.skills-grid{grid-template-columns:1fr 1fr}.hero-buttons .btn{font-size:13px;padding:12px}.nav-links{font-size:11px}.lab-metrics small{font-size:10px}}
-/* Keep the navigation and introduction in normal document flow. */
-.nav-links a, .footer-inner a {
-    display: inline-flex;
-    align-items: center;
-    min-height: 44px;
-}
-.footer-inner { align-items: center; }
-.footer-inner a { color: var(--blue); font-weight: 600; }
-:focus-visible { outline: 3px solid var(--blue); outline-offset: 3px; }
-@media (max-width: 550px) {
-    nav { justify-content: center; gap: 4px; padding: 14px 0 4px; }
-    .nav-links { width: 100%; justify-content: space-between; gap: 4px; font-size: clamp(11px, 3.3vw, 14px); }
-    .hero { padding: 28px 0 40px; }
-    .hero-text > p { font-size: 16px; line-height: 1.65; }
-    .hero-buttons { gap: 8px; }
-    .hero-buttons .btn { min-height: 44px; }
-    .hero-buttons .btn:last-child { border: none; padding-left: 0; color: var(--blue); }
-    .project-info, .contact-box { padding: 20px; }
-    .footer-inner { justify-content: space-between; }
-}
-/* Portrait and project previews */
-.hero {padding:64px 0 76px;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:4%}
-.hero h1 {font-size:clamp(52px,6.7vw,88px);line-height:1.04}
-.hero h1 span {font:italic 1.07em Georgia,serif;letter-spacing:-.065em}
-.hero-text>p {max-width:490px}
-.inline {color:var(--blue);text-decoration:underline;text-underline-offset:4px;font-weight:600}
-.hero-buttons .btn,.contact-links .btn,.shortcuts a {border-radius:32px;display:inline-flex;align-items:center;justify-content:center;min-height:44px}
-.secondary:hover,.shortcuts a:hover,.contact-links .btn:not(.primary):hover {background:#e2eee7;color:#183a32}
-.photo-area {isolation:isolate;background:radial-gradient(#638d782f 1px,transparent 1.3px) center/15px 15px}
-.photo-area::after {content:"";position:absolute;inset:4% 11% -1%;border:1px solid var(--blue);border-radius:49% 49% 46% 46%;transform:rotate(14deg);z-index:-1}
-.profile-frame {width:74%;aspect-ratio: .88;padding:0;border:0;border-radius:48% 48% 44% 44%;box-shadow:none}
-.profile-frame img {border-radius:0}
-.spark {position:absolute;width:19%;right:7%;top:2%;transform:rotate(12deg)}
-.location {position:absolute;bottom:4%;left:3%;background:white;border-radius:28px;padding:11px 18px;font-size:14px;font-weight:600;box-shadow:0 6px 28px #16333120;transform:rotate(-5deg)}
-.location span {font-size:22px;vertical-align:middle;color:var(--blue);margin-right:6px}
-#projects,#skills,#playground {background:color-mix(in srgb,var(--bg),white 58%)}
-.project-card:first-child .doom-art {padding:28px 12px;background:radial-gradient(#236d5124 1px,transparent 1.5px) center/16px 16px,#dcefe4}
-.project-info {align-self:center}
-.project-info .plain {font-size:17px;color:var(--text);font-weight:600;line-height:1.45}
-.project-info .inline {display:inline-block;margin-bottom:16px}
-.focus-game {background:white;letter-spacing:normal;font:14px Inter,sans-serif;width:min(300px,100%);padding:18px;border-radius:22px;box-shadow:0 10px 30px #13593f18;text-align:center}
-.focus-top {display:flex;justify-content:space-between;gap:6px}
-#choices {display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:14px 0}
-#choices button {border:0;border-radius:12px;min-height:44px;background:#eef5f1;cursor:pointer;display:grid;place-items:center}
-#choices button:hover {background:#d5e9df}
-#choices span {width:22px;height:22px;background:#176b59}
-#feedback,#sort-note {font-size:13px;line-height:1.4}
-#again {margin-top:10px}
-.project-card:nth-child(2) .project-art {background:linear-gradient(#dceaf9,#e6f4ec)}
-.project-art.green {background:#fff0d8}
-.project-card:last-child .project-art {background:#f9e6e0}
-.project-art svg>rect:first-of-type {stroke:none}
-.sort-demo {background:#eee9fa;flex-direction:column;gap:10px;color:#534773}
-#bars {display:flex;align-items:end;gap:5px;height:90px}
-#bars span {width:24px;border-radius:6px 6px 0 0;background:#8066ba;transition:height .15s}
-.sort-demo button,.contact-links button {background:white;color:var(--text);font-family:inherit}
-.shortcuts,.contact-links {display:flex;gap:10px;flex-wrap:wrap;margin:22px 0}
-.shortcuts a {border:1px solid var(--border);padding:10px 16px;background:white;color:var(--blue);font-size:14px;font-weight:600}
-.contact-links {justify-content:center}
-#copy-result {overflow-wrap:anywhere;min-height:1.5em}
-.lab-panel h3[id],#doombreak {scroll-margin-top:40px}
-@media(max-width:800px){
- .hero {grid-template-columns:1fr;gap:32px;padding:34px 0 46px}
- .photo-area {width:min(100%,400px);margin:auto}
- .hero h1 {font-size:clamp(42px,12vw,74px)}
- .hero-text>p {margin-bottom:18px}
- .availability {margin-bottom:16px}
- .shortcuts {gap:6px}
- .shortcuts a {font-size:13px;padding:8px 10px}
-}
-@media(max-width:550px){
- .hero h1 br {display:initial}
- .hero h1 span {display:inline}
- .hero-buttons .btn:last-child {padding:12px;border:1px solid var(--border)}
- .hero-text .hero-buttons .btn:last-child {border:0;padding-left:4px}
- .photo-area {width:min(92%,325px)}
- .location {font-size:12px;padding:6px 12px}
- .focus-game {padding:14px}
-}
-#choices button:disabled {opacity:.5;cursor:default}
-</style>
-<style>
-#rating {
-  --r-accent:var(--blue);--r-on:white;--r-empty:#d4ddd9;color:var(--text);
-  position:relative; isolation:isolate; overflow:hidden; box-sizing:border-box;
-  width:min(680px,94%); margin:24px auto 36px; padding:32px 10px 24px;
-  border-radius:24px; border:1px solid var(--border); text-align:center;
-  background:radial-gradient(ellipse at top,color-mix(in srgb,var(--tone) 12%,transparent),transparent 75%),var(--surface);
-  scroll-margin:30px;
-}
-#rating .r-label {font:700 11px/1.4 system-ui;letter-spacing:.19em;color:var(--r-accent)}
-#rating h2 {font:700 clamp(23px,5vw,32px)/1.2 'Space Grotesk',system-ui;letter-spacing:-.04em;margin:9px 0}
-#rating p {font-size:14px;line-height:1.5;color:var(--muted);margin:0 auto;max-width:94%}
-#rating .r-track {display:flex;justify-content:center;margin:18px auto 12px;width:min(100%,300px)}
-#rating label {display:grid;place-items:center;width:10%;min-height:50px;cursor:pointer;margin:0;padding:0}
-#rating input {position:absolute;width:1px;height:1px;opacity:0}
-#rating svg {display:block;width:100%;height:auto;fill:var(--r-empty);overflow:hidden;transition:fill .14s}
-#rating .lit svg {fill:var(--tone)}
-#rating label:focus-within:has(:focus-visible) {outline:2px solid var(--r-accent);border-radius:6px}
-#rating .r-result {font-size:18px;font-weight:700;line-height:1.5}
-#rating .r-actions:not([hidden]) {display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px;margin-top:14px}
-#rating .r-actions a,#rating .r-actions button {font:600 14px/1.4 system-ui;cursor:pointer;padding:12px 15px;border:none;border-radius:30px}
-#rating .r-actions a {background:var(--r-accent);color:var(--r-on);text-decoration:none}
-#rating .r-actions button {background:transparent;color:inherit;text-decoration:underline;text-underline-offset:4px}
-#rating .r-note {font-size:12px;margin-top:14px}
-#rating .r-spark {position:absolute;color:var(--tone);pointer-events:none;font-size:18px;line-height:1;margin:-9px}
+:root{--paper:#faf9f4;--ink:#152f2b;--soft:#4c625e;--accent:#11634e;--wash:#e2efe8;--rule:#d5ded7;--gold:#f2ac32;color-scheme:light}
+:root[data-theme=violet]{--paper:#faf7ff;--ink:#33243f;--soft:#675575;--accent:#70418c;--wash:#efe5fa;--rule:#e2d8ec}
+:root[data-theme=mint]{--paper:#eff8f0;--ink:#1c3627;--soft:#45624e;--accent:#265f39;--wash:#d7eddc;--rule:#cddfce}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{background:var(--paper);color:var(--ink);font:16px/1.6 Inter,Arial,sans-serif}
+a,button{color:inherit;text-decoration:none;touch-action:manipulation}
+button{font:inherit;background:none;border:0;cursor:pointer;padding:0}
+button:disabled{opacity:.5;cursor:default}
+a,button,input{transition:color .18s,background .18s,border-color .18s}
+a:hover,button:not(:disabled):hover{color:var(--accent)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:4px}
+.skip{position:absolute;left:10px;top:-100px;background:white;padding:10px}
+.skip:focus{top:10px}
+.wrap{width:min(1120px,89%);margin:auto}
+nav,.links,.brand,.actions,.text,.btn,.eyebrow,figcaption,footer,.social,.contact a,.dialog-top,.years,.metrics,.launcher button,.task{display:flex;align-items:center}
+nav{gap:32px;padding:20px 0;border-bottom:1px solid var(--rule)}
+.brand{gap:12px;font:700 21px 'Space Grotesk',Arial,sans-serif;letter-spacing:-.05em;margin-right:auto}
+.brand svg{color:var(--accent);width:34px}
+.links{gap:clamp(15px,2.3vw,32px)}
+.links a,footer a,.contact a,.text,.years button{font-size:14px;font-weight:600;min-height:44px;align-content:center}
+.links a:hover,footer a:hover,.contact a:hover{text-decoration:underline;text-underline-offset:5px}
+.theme-icon{display:grid;place-items:center;width:44px;height:44px;border:1px solid var(--rule);border-radius:8px;background:var(--wash)}
+.icon{width:20px;height:20px;flex:none}
+.hero,.split,.daily{display:grid;align-items:center;grid-template-columns:1.4fr 1fr;gap:6%}
+.hero{padding:clamp(48px,5vw,80px) 0}
+.eyebrow,small,figcaption,.tags{font:600 12px/1.5 'Space Grotesk',Arial,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--accent)}
+.line{width:34px;height:2px;background:var(--accent);margin-right:14px}
+h1,h2,h3{font-family:'Space Grotesk',Arial,sans-serif;line-height:1.1;letter-spacing:-.05em}
+h1{font-size:clamp(76px,9.2vw,128px);letter-spacing:-.08em;line-height:.89;margin:26px 0}
+em{display:block;font:italic 1.12em/.92 Georgia,serif;letter-spacing:-.07em;color:var(--accent)}
+em span{color:#e19c27}
+p,dd{color:var(--soft);line-height:1.7}
+.intro p{max-width:485px;font-size:clamp(16px,1.36vw,19px)}
+.actions{flex-wrap:wrap;gap:14px;margin-top:26px}
+.btn,.text{justify-content:center;gap:8px;font-weight:600;font-size:14px}
+.btn{padding:12px 20px;min-height:46px;border-radius:7px;border:1px solid color-mix(in srgb,var(--ink) 35%,transparent)}
+.btn:not(:disabled):hover,.theme-icon:hover,.launcher button:hover{background:var(--wash);border-color:var(--accent)}
+.btn.primary{background:var(--accent);color:white;border-color:transparent}
+.btn.primary:not(:disabled):hover{background:var(--ink);color:white}
+.text{width:fit-content;color:var(--accent);text-decoration:underline;text-underline-offset:5px}
+figure{width:88%;justify-self:center;position:relative}
+.portrait{position:relative;isolation:isolate}
+.portrait:before{content:'';position:absolute;inset:13px -13px -13px 13px;border:1px solid var(--accent);border-radius:49% 49% 8px 8px;z-index:-1}
+.portrait:after{content:'';position:absolute;bottom:9%;left:-10%;width:30%;height:32%;background:radial-gradient(var(--accent) 1.5px,transparent 1.6px) 0 0/11px 11px;z-index:-2}
+.portrait img{width:100%;aspect-ratio: .92;height:auto;display:block;object-fit:cover;border-radius:49% 49% 8px 8px}
+.sun{position:absolute;top:3%;right:0;width:23%;stroke:var(--gold);stroke-width:5}
+figcaption{justify-content:center;margin-top:30px;gap:7px;letter-spacing:.06em;color:var(--soft)}
+figcaption svg.icon{width:16px}
+section,footer{border-top:1px solid var(--rule)}
+section{padding:clamp(55px,6vw,88px) 0}
+.split{grid-template-columns:36% 1fr;align-items:start}
+h2{font-size:clamp(34px,4vw,52px);margin-bottom:36px}
+small{display:block;margin-bottom:12px}
+small:before{content:'/ ';color:var(--soft)}
+h3{font-size:25px;letter-spacing:-.035em}
+.story p:first-child{font-size:clamp(18px,1.7vw,23px);line-height:1.5;letter-spacing:-.025em;color:var(--ink);margin-bottom:18px}
+.projects,.launcher{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
+.projects article,.daily,.launcher button{border:1px solid var(--rule);background:white;border-radius:12px;overflow:hidden}
+.projects article{display:flex;flex-direction:column}
+.art{background:#d9efe6;display:grid;place-items:center}
+.art svg{display:block;width:100%}
+.land{background:#e3edf2}
+.copy{padding:clamp(20px,2.4vw,32px);display:flex;flex-direction:column;flex:1}
+.copy h3,.school h3{margin:12px 0;line-height:1.22}
+.copy p{margin-bottom:18px}
+.copy .actions,.copy .tags,.copy .text{margin-top:auto}
+.tags{min-height:45px;align-content:center}
+.skills{display:grid;grid-template-columns:34% 1fr;row-gap:16px}
+dt{font-weight:600}
+.timeline{list-style:none;padding:0 0 0 23px}
+.timeline li{border-left:1px solid var(--rule);padding:0 0 28px 30px;position:relative}
+.timeline li:last-child{padding-bottom:0}
+.timeline li:before{content:'';position:absolute;left:-7px;top:5px;width:13px;height:13px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 5px var(--wash)}
+.timeline p{margin-top:8px}
+.daily{padding:clamp(16px,3vw,35px);grid-template-columns:32% minmax(0,1fr);gap:5%}
+.daily h3{margin:10px 0 16px}
+.task{gap:12px;min-height:44px;cursor:pointer;font-size:15px}
+.task input{width:19px;height:19px;accent-color:var(--accent);flex:none}
+.task:has(:checked){text-decoration:line-through;color:var(--soft)}
+#daily-progress{margin-top:12px;font-weight:600;color:var(--accent)}
+.years,.metrics,.dialog-top{justify-content:space-between;gap:8px}
+.years button{font-size:13px;color:var(--accent)}
+.heat-scroll{overflow:auto;padding:10px 4px}
+.heat{display:grid;grid-template-rows:repeat(7,9px);grid-auto-flow:column;grid-auto-columns:1fr;gap:3px;min-width:540px}
+.cell{background:#e3e9e6;border-radius:3px}
+.cell[data-level="1"]{background:#9bd4b4}
+.cell[data-level="2"]{background:#48ab7b}
+.cell[data-level="3"]{background:#116340}
+.cell[data-demo=true]{opacity:.45}
+.cell.today{outline:2px solid var(--ink);outline-offset:1px}
+.note,.metrics{font-size:13px;color:var(--soft);margin-top:12px}
+.metrics b{display:block;color:var(--accent);font-size:22px}
+.activity-head{margin:42px 0 18px}
+.launcher{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-bottom:14px}
+.launcher button{text-align:left;padding:20px;gap:18px}
+.launcher svg{color:var(--accent);height:27px;width:27px}
+.launcher b,.launcher span span{display:block}
+.launcher span span{font-size:13px;color:var(--soft)}
+.contact a{font-size:clamp(15px,1.5vw,19px);gap:12px;width:fit-content}
+.contact .icon{color:var(--accent)}
+.social,footer{gap:24px;flex-wrap:wrap}
+#contact h2{margin-bottom:18px}
+footer{padding:24px 0;font-size:14px}
+footer span{margin-right:auto}
+dialog{margin:auto;background:var(--paper);color:var(--ink);width:min(510px,94vw);max-height:88dvh;border:1px solid var(--rule);border-radius:14px;padding:clamp(17px,3vw,30px)}
+dialog::backdrop{background:#102e2b85;backdrop-filter:blur(4px)}
+html:has(dialog[open]){overflow:hidden}
+.dialog-top h2{font-size:29px;margin:0}
+#guide{margin:18px 0;font-size:15px}
+#activity{display:grid;gap:14px}
+#activity .board{display:grid;grid-template-columns:repeat(4,1fr);gap:7px}
+.board button,#activity input,#activity pre,.choice{background:white;color:inherit;border:1px solid var(--rule);border-radius:7px;font:inherit;min-width:0;padding:12px}
+.board button{font-size:21px;padding:10px 0;min-height:50px}
+.board button:hover,.choice:hover,.choice[aria-pressed=true]{border-color:var(--accent);background:var(--wash)}
+.board button:disabled,.board .found{opacity:1;background:var(--accent);color:white}
+#activity pre{font:14px/1.65 monospace;min-height:100px;white-space:pre-wrap;overflow-wrap:anywhere}
+#activity form,.choice{display:flex;gap:8px;align-items:center}
+#activity input{flex:1}
+#activity .choice{gap:14px;text-align:left;min-height:54px}
+.choice i{width:24px;height:24px;border-radius:50%;background:var(--chip)}
+.choice[aria-pressed=true]:after{content:'Selected';margin-left:auto;font-size:13px}
+#reaction{min-height:122px;font-size:19px;background:#ffe7b8;color:#413410}
+#reaction.ready{background:#176c44;color:white}
+#bars{display:flex;justify-content:center;gap:8px;align-items:end;height:160px}
+#bars span{width:10%;background:var(--accent);color:white;text-align:center;transition:height .2s}
+@media(max-width:940px){
+ nav{flex-wrap:wrap;gap:8px;padding:12px 0}
+ .links{order:3;width:100%;justify-content:space-between;gap:6px;flex-wrap:wrap}
+ .daily,.split{grid-template-columns:minmax(0,1fr);gap:25px}
+ .launcher{grid-template-columns:1fr 1fr}
+ .split h2{margin-bottom:0}
+ .school{margin-top:22px}
+ .hero{grid-template-columns:1.25fr 1fr}
+}
+@media(max-width:680px){
+ .wrap{width:90%}
+ .hero,.projects{grid-template-columns:1fr;gap:28px}
+ .hero{padding:32px 0}
+ .hero h1{font-size:clamp(66px,17vw,90px);margin:20px 0}
+ figure{width:min(68%,300px)}
+ .intro p{font-size:16px}
+ .btn{padding:11px 14px}
+ .links{display:grid;grid-template-columns:repeat(3,1fr);gap:0;text-align:center}
+ .links a{font-size:13px}
+ .skills{grid-template-columns:1fr;gap:4px}
+ dd{margin-bottom:10px}
+ .launcher{grid-template-columns:1fr}
+ footer{gap:12px}
+ footer span{width:100%}
+ .eyebrow{font-size:11px}
+ .line{width:18px;margin-right:9px}
+ .contact a{font-size:14px;gap:8px;overflow-wrap:anywhere}
+ .metrics{font-size:11px}
+ .actions{gap:10px;margin-top:20px}
+ .years button{font-size:12px}
+ .timeline{padding-left:9px}
+ .timeline li{padding-left:23px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+[hidden]{display:none!important}
 </style>
 </head>
-
-<body id="top"><div id="scroll-meter" aria-hidden="true"></div>
-
-<!-- NAVBAR -->
-<div class="container">
-<nav>
-    <a href="#top" class="logo">MANAV<span>.</span></a>
-    <ul class="nav-links">
-        <li><a href="#projects">Projects</a></li>
-        <li><a href="#about">About</a></li>
-        <li><a href="#skills">Skills</a></li>
-        <li><a href="#playground">Playground</a></li>
-        <li><a href="#contact">Contact</a></li>
-    </ul>
+<body id="top">
+<a href="#main" class="skip">Skip to content</a>
+<nav class="wrap" aria-label="Main">
+  <a class="brand" href="#top" aria-label="Manav Sonani home"><svg width="42" height="34" viewBox="0 0 42 34" aria-hidden="true"><path fill="currentColor" d="M1 31V3h6l14 16L35 3h6v28h-7V15L21 30 8 15v16z"/></svg>Manav Sonani</a>
+  <div class="links"><a href="#about">About</a><a href="#projects">Projects</a><a href="#skills">Skills</a><a href="#education">Journey</a><a href="#playground">Playground</a><a href="#contact">Contact</a></div>
+  <button type="button" data-open="theme" aria-label="Choose theme" title="Choose theme" class="theme-icon"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18c2 0 3-2 2-3.5S14 14 16 14h2Q22 14 21 10A9 9 0 0 0 12 3ZM7 11h.4M11 7.5h.4M16 9h.4"/></svg></button>
 </nav>
-</div>
-
-<!-- HERO -->
-<header class="container hero">
-
-    <div class="hero-text">
-        <div class="availability"><span class="dot"></span>Computer Engineering Student</div>
-        <h1>Hi, I’m <br>Manav <span>Sonani</span></h1>
-        <p>I build tools for everyday problems. <a class="inline" href="#doombreak">DoomBreak</a> turns the urge to keep scrolling into a quick brain game.</p>
-        <div class="hero-buttons">
-            <a href="#projects" class="btn primary">Explore projects ↓</a>
-            <a href="#contact" class="btn secondary">Get in touch</a><a class="btn secondary" href="#playground">Play ↓</a>
-        </div>
-    </div>
-
-    <div class="photo-area">
-        <div class="profile-frame">
-            <img src="profile.jpeg" alt="Manav Sonani" width="1254" height="1254" fetchpriority="high">
-        </div>
-        <div class="location"><span aria-hidden="true">⌖</span> Surat, Gujarat, India</div>
-        <svg class="spark" viewBox="0 0 100 100" aria-hidden="true">
-          <g stroke="#f3ac34" stroke-width="10"><path transform="rotate(0 50 50)" d="M50 3V97"/><path transform="rotate(30 50 50)" d="M50 3V97"/><path transform="rotate(60 50 50)" d="M50 3V97"/><path transform="rotate(90 50 50)" d="M50 3V97"/><path transform="rotate(120 50 50)" d="M50 3V97"/><path transform="rotate(150 50 50)" d="M50 3V97"/></g>
-        </svg>
-    </div>
-
-</header>
-
-<!-- PROJECTS -->
-<section id="projects">
-<div class="container reveal">
-    <div class="section-label">01 / PROJECTS</div>
-    <h2 class="section-title">Things I’m building.</h2>
-    <p class="section-description">
-        Try a focus challenge, explore a landslide warning concept, or sort a set of numbers.
-    </p>
-
-    <div class="projects-grid">
-    <article class="project-card" id="doombreak">
-        <div class="project-art doom-art">
-            <div class="focus-game">
-                <div class="focus-top"><strong>Spot the odd one</strong><span id="score">0 / 5</span></div>
-                <div id="choices" aria-label="Choose the different symbol" role="group"></div>
-                <div id="feedback" role="status">Tap the shape that stands out.</div>
-                <button hidden id="again" class="btn primary">Play again ↻</button>
-            </div>
-        </div>
-        <div class="project-info"><div class="section-label">LIVE PROJECT · FOCUS TOOL</div><h3>DoomBreak</h3><p>A web experiment designed to interrupt endless scrolling with short brain-training activities.</p><p><strong>My approach:</strong> Exploring AI-assisted development to turn an everyday problem into an interactive experience.</p><div class="hero-buttons"><a class="btn primary" href="https://manavsonani0707.github.io/doombreak/">Launch DoomBreak ↗</a><a class="btn secondary" href="https://github.com/manavsonani0707/doombreak">Source code ↗</a></div></div></article>
-
-       
-<article class="project-card">
-    <div class="project-art">
-        <svg viewBox="0 0 320 210" aria-hidden="true"><defs><pattern id="grid-land" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" fill="none" stroke="#90b5dd" opacity=".12"/></pattern></defs><rect width="320" height="210" fill="url(#grid-land)"/><path d="M0 180 L90 55 L150 135 L215 38 L320 180Z" fill="#25465e" stroke="#8dbdff" stroke-width="2"/><path d="M0 185 H320 M55 150 L105 115 L150 150 L215 100 L270 140" stroke="#8ef5cb" fill="none" stroke-dasharray="5 6"/><circle cx="215" cy="100" r="8" fill="#8ef5cb"/></svg>
-    </div>
-
-    <div class="project-info">
-        <h3>NER-LANDSAFE AI</h3>
-        <p class="plain">Could a hillside give people an early sign of danger?</p>
-
-        <p>
-            An AI-powered landslide early warning and risk monitoring
-            system designed to combine environmental sensors,
-            real-time data collection, and machine learning to
-            identify potential landslide risks and support timely warnings.
-        </p>
-
-        <p>
-            <strong>My Role:</strong> Team Leader — project planning,
-            system architecture discussions, team coordination,
-            and overall project direction.
-        </p>
-
-        <div class="tags">
-            <span class="tag">AI / ML</span>
-            <span class="tag">IoT</span>
-            <span class="tag">ESP32</span>
-            <span class="tag">Sensors</span>
-            <span class="tag">Early Warning</span>
-            <span class="tag">Team Leadership</span>
-        </div>
-    </div>
-</article>
-
-
-        <article class="project-card">
-            <div class="project-art green"><svg viewBox="0 0 320 210" aria-hidden="true"><defs><pattern id="grid-java" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" fill="none" stroke="#90b5dd" opacity=".12"/></pattern></defs><rect width="320" height="210" fill="url(#grid-java)"/><rect x="50" y="40" width="220" height="135" rx="12" fill="#152a32" stroke="#66e5ba"/><path d="M75 70 H245 M75 94 H180 M75 118 H220 M75 142 H150" stroke="#66e5ba" stroke-width="5" stroke-linecap="round"/></svg></div>
-            <div class="project-info">
-                <h3>Java Learning Projects</h3>
-                <p class="plain">How do you split a big problem into smaller steps you can reuse?</p>
-                <p>
-                    Small programs and practical exercises created while
-                    learning Java, methods, object-oriented programming,
-                    and problem-solving concepts.
-                </p>
-                <div class="tags">
-                    <span class="tag">Java</span>
-                    <span class="tag">OOP</span>
-                    <span class="tag">Practice</span>
-                </div>
-            </div>
-        </article>
-
-        <article class="project-card">
-            <div class="project-art sort-demo">
-                <div id="bars" aria-hidden="true"></div>
-                <button class="btn" id="sort">Sort the bars →</button>
-                <span id="sort-note" role="status">Put the shortest bar first.</span>
-            </div>
-            <div class="project-info">
-                <h3>Data Structures Practice</h3>
-                <p>
-                    Practicing core data structures and algorithms,
-                    including linked lists, trees, searching,
-                    sorting, and fundamental implementations in C.
-                </p>
-                <div class="tags">
-                    <span class="tag">C</span>
-                    <span class="tag">Data Structures</span>
-                    <span class="tag">Algorithms</span>
-                </div>
-            </div>
-        </article>
-
-        <article class="project-card">
-            <div class="project-art"><svg viewBox="0 0 320 210" aria-hidden="true"><defs><pattern id="grid-future" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" fill="none" stroke="#90b5dd" opacity=".12"/></pattern></defs><rect width="320" height="210" fill="url(#grid-future)"/><path d="M160 25 L235 105 L160 185 L85 105 Z M160 55 L205 105 L160 155 L115 105 Z" fill="none" stroke="#82b5ff" stroke-width="2"/><circle cx="160" cy="105" r="12" fill="#a4f5df"/></svg></div>
-            <div class="project-info">
-                <h3>Future Builds</h3>
-                <p class="plain">What’s one small thing you wish an app could do for you?</p>
-                <a class="inline" href="mailto:manavsonani0707@gmail.com?subject=Project%20idea">Send me an idea ↗</a>
-                <p>
-                    I'm continuously working toward new projects that
-                    challenge my skills, expand my knowledge, and turn
-                    learning into practical experience.
-                </p>
-                <div class="tags">
-                    <span class="tag">Exploring</span>
-                    <span class="tag">Building</span>
-                </div>
-            </div>
-        </article>
-
-    </div>
-</div>
-</section>
-
-<!-- ABOUT -->
-<section id="about">
-<div class="container reveal">
-    <div class="section-label">02 / ABOUT ME</div>
-    <h2 class="section-title">Building ideas.<br>Creating impact.</h2>
-
-    <div class="about-grid">
-        <div class="about-text">        <p>
-            Hi, I'm Manav Sonani — a Computer Engineering student
-            interested in software development, technology, and turning
-            ideas into meaningful projects. I'm learning, experimenting,
-            and building my skills one project at a time.
-        </p>
-
-
-            <p>
-                I'm a Computer Engineering student who enjoys understanding
-                how technology works and exploring how ideas can become
-                useful digital solutions.
-            </p>
-            <p>
-                I'm currently strengthening my programming fundamentals,
-                learning software development, working on projects, and
-                exploring the world of Artificial Intelligence.
-            </p>
-            <p>
-                I believe growth comes from staying curious, trying things
-                out, learning from mistakes, and consistently building.
-            </p>
-        </div>
-
-        <div class="info-card">
-            <h3>Currently exploring</h3>
-            <p>
-                Programming · Software Development · Data Structures ·
-                Artificial Intelligence · New Technologies
-            </p>
-        </div>
-    </div>
-</div>
-</section>
-
-<!-- SKILLS -->
-<section id="skills">
-<div class="container reveal">
-    <div class="section-label">03 / SKILLS</div>
-    <h2 class="section-title">My technical toolkit.</h2>
-    <p class="section-description">
-        Technologies and concepts I'm learning and developing through
-        practice, coursework, and projects.
-    </p>
-
-   
-<div class="skills-grid">
-
-    <div class="skill-card">
-        <div class="skill-icon">⌨️</div>
-        <h3>C Programming</h3>
-        <p>Fundamentals & problem solving</p>
-    </div>
-
-    <div class="skill-card">
-        <div class="skill-icon">☕</div>
-        <h3>Java</h3>
-        <p>Learning OOP & programming logic</p>
-    </div>
-
-    <div class="skill-card">
-        <div class="skill-icon">◈</div>
-        <h3>SQL & DBMS</h3>
-        <p>Database learning & queries</p>
-    </div>
-
-    <div class="skill-card">
-        <div class="skill-icon">🌐</div>
-        <h3>HTML & CSS</h3>
-        <p>Learning web development</p>
-    </div>
-
-    <div class="skill-card">
-        <div class="skill-icon">🛠️</div>
-        <h3>VS Code</h3>
-        <p>Development environment</p>
-    </div>
-
-    <div class="skill-card">
-        <div class="skill-icon">📚</div>
-        <h3>Data Structures</h3>
-        <p>Learning algorithms & structures</p>
-    </div>
-
-    <div class="skill-card">
-        <div class="skill-icon">🤖</div>
-        <h3>AI / ML</h3>
-        <p>Exploring intelligent technologies</p>
-    </div>
-
-    <div class="skill-card">
-        <div class="skill-icon">💡</div>
-        <h3>Problem Solving</h3>
-        <p>Developing logical thinking</p>
-    </div>
-
-</div>
-
-</div>
-</section>
-
-<!-- EDUCATION -->
-<section id="education">
-<div class="container reveal">
-    <div class="section-label">04 / EDUCATION</div>
-    <h2 class="section-title">My academic journey.</h2>
-
-    <div class="education-card">
-        <div class="year">B.TECH · COMPUTER ENGINEERING</div>
-        <h3>Shree Swami Atmanand Saraswati Institute of Technology</h3>
-        <p>Surat, Gujarat, India</p>
-        <p>Building my foundation in computer engineering, programming,
-           databases, data structures, and emerging technologies.</p>
-    </div>
-</div>
-</section>
-
-<section id="playground"><div class="container"><div class="section-label">05 / INTERACTIVE LAB</div><h2 class="section-title">Take a play break.</h2><p class="section-description">Take a break, try a small challenge, or test your reflexes.</p><div class="shortcuts"><a href="#daily">Daily challenge ↓</a><a href="#reflex">Reaction test ↓</a><a href="#memory">Memory game ↓</a><a href="#logic">Number puzzle ↓</a></div>
-<div class="lab-grid"><article class="lab-panel"><h3 id="daily">The daily 1% club ∞</h3><p id="daily-date"></p><button class="btn" id="prev-year">← Year</button> <strong id="year-label"></strong> <button class="btn" id="next-year">Year →</button><div class="heat-scroll"><div id="heat" class="heat" role="img" aria-label="Daily activity calendar"></div></div><p class="lab-note">Grey: none · Light green: 1 task · Green: 2 · Deep green: 3. Faded dots before your first visit are decorative examples, not real activity.</p><div class="lab-metrics"><div><strong id="lab-streak">0</strong><small>Day streak</small></div><div><strong id="lab-total">0</strong><small>Days complete</small></div><div><strong id="lab-count">0</strong><small>Tasks done</small></div></div><div id="daily-tasks"></div><p id="daily-progress" role="status"></p><p class="lab-note" id="storage-note">Progress stays in this browser. No account needed.</p></article><article class="lab-panel"><h3 id="reflex">Reaction lab</h3><p>Start, wait for green, then tap as quickly as you can.</p><button id="reaction" class="game-target">Start test</button><p id="reaction-result" role="status">Your result will appear here.</p><h3>Developer notes</h3><p>Built with HTML, CSS and JavaScript. The calendar uses local dates and browser storage; the reaction game uses a monotonic timer.</p><a class="btn secondary" href="https://github.com/manavsonani0707/manav-portfolio">Explore the code ↗</a></article></div><details class="lab-disclosure"><summary>Explore more — games, terminal and themes</summary><div class="extra-grid"><article class="lab-panel"><h3 id="memory">Memory circuit</h3><p>Find all six matching pairs.</p><div id="memory-board" class="memory-board"></div><p id="memory-status" role="status"></p><button class="btn" id="memory-reset">New round</button></article><article class="lab-panel"><h3 id="logic">Logic sprint</h3><p>Find the missing number.</p><h2 id="logic-question"></h2><div id="logic-options" class="logic-options"></div><p id="logic-status" role="status"></p><button class="btn" id="logic-next">Next puzzle →</button></article><article class="lab-panel"><h3>Developer terminal</h3><p>Explore my universe with commands.</p><div id="terminal-output" class="terminal" role="status">MANAV OS / visitor shell
-Type help to explore.</div><form id="terminal-form" class="terminal-input"><input id="terminal-command" aria-label="Terminal command" placeholder="help" autocomplete="off"><button class="btn">Run</button></form></article><article class="lab-panel"><h3>Choose your atmosphere</h3><p>Choose your visual atmosphere.</p><div class="theme-row"><button class="btn" data-vibe-choice="blue">Studio</button><button class="btn" data-vibe-choice="violet">Lavender</button><button class="btn" data-vibe-choice="mint">Sage</button></div><p>Your choice stays on this browser.</p></article></div></details><div class="journey"><article><h3>01 / Foundations</h3><p>C, Java, databases and data structures.</p></article><article><h3>02 / Team engineering</h3><p>Leading NER-LANDSAFE AI project planning and coordination.</p></article><article><h3>03 / Building for people</h3><p>Exploring AI-assisted development through DoomBreak.</p></article></div></div></section><!-- CONTACT -->
-<section id="contact">
-<div class="container reveal">
-    <div class="section-label">06 / CONTACT</div>
-
- 
-<div class="contact-box">
-    <div class="section-label">OPEN TO CONNECTIONS</div>
-
-    <h2>Let's build something<br><span style="color:var(--blue)">meaningful.</span></h2>
-
-    <p>
-        I'm on a journey of learning, building, and exploring technology.
-        If you're a developer, student, tech enthusiast, or someone with
-        an interesting idea, I'd love to connect and learn together.
-    </p>
-
-    <div class="hero-buttons" style="justify-content:center;">
-        <a href="#projects" class="btn primary">Explore My Work ↗</a>
-        <a href="#about" class="btn secondary">Get to Know Me</a>
-    </div>
-
-    <div class="contact-links">
-     <a href="mailto:manavsonani0707@gmail.com" class="btn primary">
-    ✉️ Email Me
-</a>
-<a href="https://www.linkedin.com/in/manav-sonani-077a51448/" class="btn" target="_blank">LinkedIn ↗</a>
-
-<a href="https://github.com/manavsonani0707" class="btn" target="_blank">GitHub ↗</a>
-
-    <button class="btn" id="copy-email">Copy email</button>
-    </div>
-    <div id="copy-result" role="status"></div>
-</div>
-</div>
-</section>
-
-<!-- FOOTER -->
-<aside id="rating" aria-labelledby="rating-title">
-  <div class="r-label">YOUR FEEDBACK</div>
-  <h2 id="rating-title">Rate my portfolio</h2>
-  <p>Tap the left half for half a star, the right for a full star.</p>
-  <div class="r-track" role="radiogroup" aria-labelledby="rating-title"></div>
-  <div class="r-result" role="status"></div>
-  <div class="r-actions" hidden>
-    <a>Send rating by email ↗</a>
-    <button type="button">Clear</button>
+<main id="main">
+<header class="wrap hero" id="manav-sonani">
+  <div class="intro">
+    <div class="eyebrow"><span class="line"></span>Computer engineering student</div>
+    <h1>Manav <em>Sonani<span>.</span></em></h1>
+    <p>I build software for everyday problems. DoomBreak turns the urge to scroll into a quick brain game.</p>
+    <div class="actions"><a class="btn primary" href="#projects">View projects</a><a class="btn" href="#contact">Get in touch</a></div>
   </div>
-  <p class="r-note">Your score stays in this browser unless you email it to Manav.</p>
-</aside>
+  <figure>
+    <div class="portrait"><img src="profile.jpeg" alt="Manav Sonani" width="1254" height="1254" fetchpriority="high">
+    <svg class="sun" viewBox="0 0 100 100" aria-hidden="true"><path transform="rotate(0 50 50)" d="M50 2V98"/><path transform="rotate(15 50 50)" d="M50 2V98"/><path transform="rotate(30 50 50)" d="M50 2V98"/><path transform="rotate(45 50 50)" d="M50 2V98"/><path transform="rotate(60 50 50)" d="M50 2V98"/><path transform="rotate(75 50 50)" d="M50 2V98"/><path transform="rotate(90 50 50)" d="M50 2V98"/><path transform="rotate(105 50 50)" d="M50 2V98"/><path transform="rotate(120 50 50)" d="M50 2V98"/><path transform="rotate(135 50 50)" d="M50 2V98"/><path transform="rotate(150 50 50)" d="M50 2V98"/><path transform="rotate(165 50 50)" d="M50 2V98"/></svg></div>
+    <figcaption><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 10c0 5-7 12-7 12S5 15 5 10a7 7 0 1 1 14 0ZM14.5 10a2.5 2.5 0 1 1-5 0 2.5 2.5 0 1 1 5 0Z"/></svg> Surat, Gujarat, India</figcaption>
+  </figure>
+</header>
+<section class="wrap split" id="about">
+  <h2><small>01</small>About me</h2>
+  <div class="story"><p>I’m studying computer engineering in Surat. I like figuring out how things work, from the way a program sorts numbers to how sensors can help a team spot signs of a landslide.</p>
+  <p>I’m building my foundation in C, Java and databases while exploring web development and AI. Small projects give me room to try an idea, make mistakes and improve it.</p></div>
+</section>
+<section id="projects" class="wrap">
+  <h2><small>02</small>Selected projects</h2>
+  <div class="projects">
+    <article id="doombreak">
+      <div class="art focus" aria-hidden="true"><svg viewBox="0 0 460 225">
+        <g fill="none" stroke="#668976" opacity=".5"><circle cx="230" cy="112" r="98"/><circle cx="230" cy="112" r="135"/><circle cx="230" cy="112" r="174"/></g>
+        <g transform="rotate(-10 230 112)"><rect x="153" y="42" width="166" height="158" rx="19" fill="#195e4b"/><rect x="146" y="32" width="166" height="158" rx="19" fill="#fcfff8" stroke="#195e4b" stroke-width="2"/><circle cx="185" cy="69" r="15" fill="#257057"/><circle cx="185" cy="111" r="15" fill="#257057"/><circle cx="185" cy="153" r="15" fill="#257057"/><circle cx="229" cy="69" r="15" fill="#257057"/><rect x="214" y="96" width="30" height="30" fill="#e59e30"/><circle cx="229" cy="153" r="15" fill="#257057"/><circle cx="273" cy="69" r="15" fill="#257057"/><circle cx="273" cy="111" r="15" fill="#257057"/><circle cx="273" cy="153" r="15" fill="#257057"/></g>
+        <path fill="#f6b83f" d="M343 28q0 30 28 30-28 0-28 30 0-30-28-30 28 0 28-30Z"/>
+      </svg></div>
+      <div class="copy"><div class="eyebrow">Live web app</div><h3>DoomBreak</h3>
+      <p>I wanted an alternative to opening another reel. DoomBreak gives you a short brain challenge when you catch yourself scrolling. I used AI to help build and refine the experience.</p>
+      <div class="actions"><a class="btn primary" href="https://manavsonani0707.github.io/doombreak/">Try DoomBreak</a><a class="text" href="https://github.com/manavsonani0707/doombreak"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21v-4c-5 1-4-2-6-2m12 6v-4q0-1-.7-2C20 14 22 9 19 6l-.1-4-4 2a15 15 0 0 0-6 0L5 2v4c-3 3-1 8 4.7 9Q9 16 9 17"/></svg> Source code</a></div></div>
+    </article>
+    <article>
+      <div class="art land" aria-hidden="true"><svg viewBox="0 0 460 225" preserveAspectRatio="xMidYMax slice">
+        <circle cx="312" cy="86" r="48" fill="#edaa58"/>
+        <path d="M0 163 105 80 139 107 203 50 335 169 390 110 460 149V225H0Z" fill="#8cafa3"/>
+        <path d="m159 89 44-39 41 37-29-12-9 10-14-8Z" fill="white"/>
+        <path d="M0 168 124 119 182 160 266 109 390 157 460 113V225H0Z" fill="#4e857c"/>
+        <path d="M0 181Q90 139 217 185T460 154V225H0Z" fill="#245c56"/>
+        <g stroke="#193936" fill="none" stroke-width="2.5"><path d="M266 112V74M250 62q16-15 32 0M241 52q25-23 50 0"/><circle fill="#f6b83f" cx="266" cy="74" r="6"/></g>
+      </svg></div>
+      <div class="copy"><div class="eyebrow">Team project · Early warning concept</div><h3>NER-LANDSAFE AI</h3>
+      <p>Our design combines environmental sensors, real-time data and machine learning to identify landslide risks. As team leader, I coordinate planning, technical discussions and project direction.</p>
+      <div class="tags">ESP32 · IoT · Sensors · AI / ML</div></div>
+    </article>
+    <article class="copy"><div class="eyebrow">Programming practice</div><h3>Java learning projects</h3>
+      <p>I use small Java programs to practice methods, object-oriented programming and breaking problems into reusable steps.</p>
+    </article>
+    <article class="copy"><div class="eyebrow">Algorithms in C</div><h3>Data structures practice</h3>
+      <p>I’m implementing linked lists, trees, searching and sorting in C. Try the visual demo to see how bubble sort moves numbers into order.</p>
+      <button class="text" data-open="sort">Open sorting demo</button>
+    </article>
+  </div>
+</section>
+<section class="wrap split" id="skills"><h2><small>03</small>Skills</h2><dl class="skills">
+<dt>Programming</dt><dd>C, Java, object-oriented programming</dd>
+<dt>Web & tools</dt><dd>HTML, CSS, JavaScript, VS Code</dd>
+<dt>Data</dt><dd>SQL, database management, data structures</dd>
+<dt>Problem solving</dt><dd>Algorithms, searching and sorting</dd>
+<dt>Exploring</dt><dd>Artificial intelligence and machine learning</dd>
+</dl></section>
+<section class="wrap split" id="education">
+  <div><h2><small>04</small>My journey</h2>
+  <div class="school"><div class="eyebrow">B.Tech · Computer Engineering</div><h3>Shree Swami Atmanand Saraswati Institute of Technology</h3><p>Surat, Gujarat, India</p></div></div>
+  <ol class="timeline"><li><h3>Foundations</h3><p>Learning how C and Java programs store, organize and retrieve data.</p></li>
+  <li><h3>Team engineering</h3><p>Leading planning for NER-LANDSAFE AI taught me to connect individual tasks to a shared design.</p></li>
+  <li><h3>Building for people</h3><p>With DoomBreak I’m exploring how a small change in a familiar habit can make screen time more intentional.</p></li></ol>
+</section>
+<section id="playground" class="wrap">
+  <h2><small>05</small>Playground</h2>
+  <div class="daily" id="daily">
+    <div><div id="daily-date" class="eyebrow"></div><h3>Daily challenge</h3><div id="daily-tasks"></div><p id="daily-progress" role="status"></p></div>
+    <div class="year"><div class="years"><button id="prev-year">Previous year</button><strong id="year-label"></strong><button id="next-year">Next year</button></div>
+    <div class="heat-scroll" tabindex="0" aria-label="Activity calendar"><div class="heat" id="heat" role="img" aria-label="Daily activity"></div></div>
+    <p class="note">Darker dots mean more tasks completed. Faded dots before your first visit are decorative.</p>
+    <div class="metrics"><span><b id="lab-streak"></b>Day streak</span><span><b id="lab-total"></b>Days complete</span><span><b id="lab-count"></b>Tasks done</span></div></div>
+  </div>
+  <p class="note" id="storage-note">Progress stays in this browser. No account needed.</p>
+  <h3 class="activity-head">Choose an activity</h3>
+  <div class="launcher"><button id="reflex" data-open="reflex" aria-haspopup="dialog"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 10-13h-8Z"/></svg><span><b>Reaction test</b><span>Measure your response time</span></span></button>
+<button id="memory" data-open="memory" aria-haspopup="dialog"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3h7v7H3ZM14 3h7v7h-7ZM3 14h7v7H3ZM14 14h7v7h-7Z"/></svg><span><b>Memory game</b><span>Match six hidden pairs</span></span></button>
+<button id="logic" data-open="logic" aria-haspopup="dialog"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3 6 21M18 3l-3 18M3 9h18M3 15h18"/></svg><span><b>Number puzzle</b><span>Find the next number</span></span></button>
+<button id="focus" data-open="focus" aria-haspopup="dialog"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3H3v6M15 3h6v6M9 21H3v-6M15 21h6v-6M16 12a4 4 0 1 1-8 0 4 4 0 1 1 8 0Z"/></svg><span><b>Spot the odd one</b><span>Find five different shapes</span></span></button>
+<button id="terminal" data-open="terminal" aria-haspopup="dialog"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5h18v14H3ZM7 9l3 3-3 3M13 15h4"/></svg><span><b>Developer terminal</b><span>Explore with commands</span></span></button>
+<button id="theme" data-open="theme" aria-haspopup="dialog"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18c2 0 3-2 2-3.5S14 14 16 14h2Q22 14 21 10A9 9 0 0 0 12 3ZM7 11h.4M11 7.5h.4M16 9h.4"/></svg><span><b>Atmosphere</b><span>Studio, Lavender or Sage</span></span></button></div>
+  <a href="https://github.com/manavsonani0707/manav-portfolio" class="text"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21v-4c-5 1-4-2-6-2m12 6v-4q0-1-.7-2C20 14 22 9 19 6l-.1-4-4 2a15 15 0 0 0-6 0L5 2v4c-3 3-1 8 4.7 9Q9 16 9 17"/></svg> Portfolio source code</a>
+</section>
+<section class="wrap split" id="contact">
+  <div><h2><small>06</small>Get in touch</h2>
+  <p>Have a project idea, a question or feedback? I’d love to hear from you.</p></div>
+  <div class="contact"><a href="mailto:manavsonani0707@gmail.com"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 5h20v14H2ZM2 6l10 8L22 6"/></svg> manavsonani0707@gmail.com</a>
+  <a href="tel:+919904884639"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 3h4l2 5-3 2q2 5 7 7l2-3 5 2v4q0 2-4 1C10 20 4 14 3 7q-1-4 1-4Z"/></svg> +91 99048 84639</a>
+  <div class="social"><a href="https://wa.me/919904884639"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 16A9 9 0 1 1 8 20l-6 2ZM8 9q1 5 7 7l1-2-2-1-1 1-3-3 1-1-1-2Z"/></svg> WhatsApp</a><a href="https://www.linkedin.com/in/manav-sonani-077a51448/"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3h18v18H3ZM7.5 11v6M7.5 7.5v.3M12 11v6m0-4c0-3 5-3 5 0v4"/></svg> LinkedIn</a></div></div>
+</section>
+</main>
+<footer class="wrap"><span>© 2026 Manav Sonani</span><a href="https://github.com/manavsonani0707">GitHub</a><a href="#top">Back to top</a></footer>
+<dialog id="panel" aria-labelledby="panel-name">
+  <div class="dialog-top"><h2 id="panel-name"></h2><button id="close" class="btn" autofocus>Close</button></div>
+  <p id="guide"></p><div id="activity"></div>
+</dialog>
 <script>
 (() => {
-  const root = document.getElementById('rating');
-  const track = root.querySelector('.r-track');
-  const result = root.querySelector('.r-result');
-  const actions = root.querySelector('.r-actions');
-  const key = 'rating:Manav Sonani’s portfolio:v1';
-  const messages = ['Very disappointing','Disappointing','Needs work','Below expectations',
-    'Mixed feelings','Good','Very good','Great','Almost perfect','Loved it!'];
-  const colors = ['#ef7373','#ff865c','#ff954b','#edac38','#f7be32',
-    '#42bc90','#23b4c0','#6999ff','#bb85f7','#ffb31a'];
-  const effects = ['·','○','◇','+','✧','✦','❋','✴','♥','★'];
-  let score = 0;
+  const $ = (id) => document.getElementById(id),
+    key = (d) =>
+      [
+        d.getFullYear(),
+        String(d.getMonth() + 1).padStart(2, "0"),
+        String(d.getDate()).padStart(2, "0"),
+      ].join("-");
+  let state = { first: key(new Date()), days: {} },
+    year = new Date().getFullYear(),
+    lastDay = "";
   try {
-    const saved = Number(localStorage.getItem(key));
-    if (Number.isInteger(saved) && saved >= 1 && saved <= 10) score = saved;
-  } catch {}
-
-  function paint(n) {
-    root.style.setProperty('--tone', colors[n-1] || 'var(--r-accent)');
-    Array.from(track.children).forEach((label,i) => label.classList.toggle('lit', i < n));
-  }
-
-  function display() {
-    paint(score);
-    result.textContent = score ? (score/2) + ' / 5  ·  ' + messages[score-1] : 'Choose your rating';
-    actions.hidden = !score;
-    if (score) {
-      const subject = 'Manav Sonani’s portfolio — ' + (score/2) + ' out of 5';
-      actions.querySelector('a').href = 'mailto:manavsonani0707@gmail.com?subject=' +
-        encodeURIComponent(subject) + '&body=' + encodeURIComponent('I rated Manav Sonani’s portfolio ' +
-        (score/2) + '/5. ' + messages[score-1] + '\n\nMy feedback: ');
-    }
-  }
-
-  function celebrate(n, target) {
-    if (!target.animate || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    result.getAnimations().forEach(a => a.cancel());
-    result.animate([{transform:'translateY(5px)',opacity:.4},{transform:'none',opacity:1}],{duration:320});
-    root.querySelectorAll('.r-spark').forEach(el => el.remove());
-    for (let i=0; i<n+4; i++) {
-      const particle = document.createElement('span');
-      particle.className = 'r-spark';
-      particle.setAttribute('aria-hidden','true');
-      particle.textContent = effects[n-1];
-      root.append(particle);
-      particle.style.left = (target.offsetLeft + target.offsetWidth/2) + 'px';
-      particle.style.top = (target.offsetTop + target.offsetHeight/2) + 'px';
-      const angle = Math.PI * (1.1 + .8*i/(n+3));
-      const distance = 25 + n*4 + (i%3)*9;
-      const x = Math.cos(angle)*distance;
-      const y = Math.sin(angle)*distance;
-      particle.animate([
-        {transform:'scale(.3)',opacity:0},
-        {transform:'translate('+x+'px,'+y+'px) rotate('+n*15+'deg)',opacity:1,offset:.58},
-        {transform:'translate('+x*1.3+'px,'+(y+12)+'px) scale(.5)',opacity:0}
-      ],{duration:490+n*30,easing:'ease-out'}).onfinish = () => particle.remove();
-    }
-  }
-
-  function save(n) {
-    score = n;
+    const s = JSON.parse(localStorage.getItem("manav-daily-v1"));
+    if (s && s.first && s.days) state = s;
+  } catch (e) {}
+  function save() {
     try {
-      if (n) localStorage.setItem(key, String(n));
-      else localStorage.removeItem(key);
-    } catch {
-      root.querySelector('.r-note').textContent = 'Storage unavailable. You can still email your score.';
+      localStorage.setItem("manav-daily-v1", JSON.stringify(state));
+    } catch (e) {
+      $("storage-note").textContent = "Storage unavailable; session only.";
     }
-    display();
   }
-
-  for (let n=1; n<=10; n++) {
-    const half = document.createElement('label');
-    const input = document.createElement('input');
-    input.type = 'radio';
-    input.name = 'visitor-rating';
-    input.value = n/2;
-    input.checked = n === score;
-    input.setAttribute('aria-label', (n/2) + ' out of 5, ' + messages[n-1]);
-    half.append(input);
-    half.insertAdjacentHTML('beforeend','<svg aria-hidden="true" viewBox="'+(n%2 ? 0 : 24)+' 0 24 48"><path d="M24 3 30.6 16.7 46 18.9 34.8 29.6 37.5 45 24 37.6 10.5 45 13.2 29.6 2 18.9 17.4 16.7Z"/></svg>');
-    half.addEventListener('pointerenter', e => { if(e.pointerType==='mouse') paint(n); });
-    input.addEventListener('change', () => { save(n); celebrate(n,half); });
-    track.append(half);
+  save();
+  const pools = [
+    [
+      "Learn one new concept",
+      "Read for 10 minutes",
+      "Practice a new word",
+      "Write down one useful idea",
+    ],
+    [
+      "Take a screen-free break",
+      "Walk or stretch if comfortable",
+      "Put your phone aside for 15 minutes",
+    ],
+    [
+      "Finish one small task",
+      "Organize your workspace",
+      "Plan one achievable goal",
+      "Reflect on one thing that went well",
+    ],
+  ];
+  function hash(s) {
+    let n = 0;
+    for (const c of s) n = (Math.imul(n, 31) + c.charCodeAt(0)) >>> 0;
+    return n;
   }
-  track.addEventListener('pointerleave', () => paint(score));
-  actions.querySelector('button').onclick = () => {
-    track.querySelectorAll('input').forEach(input => input.checked=false);
-    save(0);
-    track.querySelector('input').focus({preventScroll:true});
-  };
-  display();
-})();
-</script>
-
-<footer>
-<div class="container footer-inner">
-    <p>© 2026 Manav Sonani</p>
-    <a href="#top">Back to top ↑</a>
-    <p>Built with curiosity and a passion for learning.</p>
-</div>
-</footer>
-
-<script>
-const revealElements = document.querySelectorAll('.reveal');
-
-const observer = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
-        if (entry.isIntersecting) {
-            entry.target.classList.add('visible');
-            observer.unobserve(entry.target);
-        }
-    });
-}, { threshold: 0.12 });
-
-revealElements.forEach(element => observer.observe(element));
-</script>
-
-<script>
-(()=>{const $=id=>document.getElementById(id),key=d=>[d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-');let state={first:key(new Date()),days:{}},year=new Date().getFullYear(),lastDay='';try{const s=JSON.parse(localStorage.getItem('manav-daily-v1'));if(s&&s.first&&s.days)state=s;}catch(e){}function save(){try{localStorage.setItem('manav-daily-v1',JSON.stringify(state));}catch(e){$('storage-note').textContent='Storage unavailable; session only.';}}save();const pools=[['Learn one new concept','Read for 10 minutes','Practice a new word','Write down one useful idea'],['Take a screen-free break','Walk or stretch if comfortable','Put your phone aside for 15 minutes'],['Finish one small task','Organize your workspace','Plan one achievable goal','Reflect on one thing that went well']];function hash(s){let n=0;for(const c of s)n=(Math.imul(n,31)+c.charCodeAt(0))>>>0;return n;}function calendar(){const today=key(new Date());$('year-label').textContent=year;$('next-year').disabled=year>=new Date().getFullYear();const heat=$('heat');heat.replaceChildren();const start=new Date(year,0,1,12);for(let i=0;i<start.getDay();i++)heat.append(document.createElement('span'));for(let d=new Date(start);d.getFullYear()===year;d.setDate(d.getDate()+1)){const k=key(d),cell=document.createElement('span'),demo=k<state.first&&k<=today;const level=demo?hash(k+'sample')%4:(state.days[k]||[]).filter(Boolean).length;cell.className='cell'+(k===today?' today':'');cell.dataset.level=String(level);cell.dataset.demo=String(demo);cell.title=k+' · '+(demo?'Decorative sample':k>today?'Future day':level+' of 3 tasks');heat.append(cell);}
-const current=heat.querySelector('.today');
-const viewport=heat.parentElement;
-viewport.scrollLeft=current ? current.getBoundingClientRect().left-heat.getBoundingClientRect().left-viewport.clientWidth/2 : 0;
-}
-function render(){const now=new Date(),k=key(now);lastDay=k;$('daily-date').textContent=now.toLocaleDateString(undefined,{dateStyle:'full'});const tasks=$('daily-tasks');tasks.replaceChildren();const values=state.days[k]||[false,false,false];pools.forEach((pool,i)=>{const label=document.createElement('label');label.className='task';const input=document.createElement('input');input.type='checkbox';input.checked=!!values[i];input.onchange=()=>{if(key(new Date())!==k){render();return;}values[i]=input.checked;state.days[k]=values;save();progress();calendar();};label.append(input,document.createTextNode(pool[hash(k+':'+i)%pool.length]));tasks.append(label);});progress();calendar();}function progress(){const complete=k=>(state.days[k]||[]).filter(Boolean).length===3;let d=new Date(),streak=0;if(!complete(key(d)))d.setDate(d.getDate()-1);while(complete(key(d))){streak++;d.setDate(d.getDate()-1);}$('lab-streak').textContent=streak;$('lab-total').textContent=Object.keys(state.days).filter(complete).length;$('lab-count').textContent=Object.values(state.days).reduce((n,v)=>n+v.filter(Boolean).length,0);const n=(state.days[key(new Date())]||[]).filter(Boolean).length;$('daily-progress').textContent=n===3?'3 / 3 · Daily mission complete!':n+' / 3 tasks complete';}$('prev-year').onclick=()=>{if(year>1900){year--;calendar();}};$('next-year').onclick=()=>{if(year<new Date().getFullYear()){year++;calendar();}};render();setInterval(()=>{if(key(new Date())!==lastDay){year=new Date().getFullYear();render();}},1000);let mode='idle',timer,start;const button=$('reaction'),result=$('reaction-result');button.onclick=()=>{if(mode==='idle'){mode='wait';button.textContent='Wait…';timer=setTimeout(()=>{mode='ready';button.className='game-target ready';button.textContent='TAP NOW';start=performance.now();},1200+Math.random()*3000);}else if(mode==='wait'){clearTimeout(timer);result.textContent='Too early. Try again.';reset();}else{result.textContent='Reaction time: '+Math.round(performance.now()-start)+' ms';reset();}};function reset(){mode='idle';button.className='game-target';button.textContent='Try again';}document.addEventListener('visibilitychange',()=>{if(document.hidden&&mode!=='idle'){clearTimeout(timer);reset();}});})();
-</script><script>
-(()=>{const $=id=>document.getElementById(id);let first=null,busy=false,moves=0,pairs=0,timer;function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}function status(){$('memory-status').textContent=pairs===6?'Circuit complete! '+moves+' moves.':moves+' moves · '+pairs+'/6 pairs';}function reset(){clearTimeout(timer);first=null;busy=false;moves=0;pairs=0;const board=$('memory-board');board.replaceChildren();shuffle(['◆','●','▲','★','✚','☾'].flatMap(x=>[x,x])).forEach((symbol,i)=>{const b=document.createElement('button');b.textContent='?';b.setAttribute('aria-label','Hidden card '+(i+1));b.onclick=()=>{if(busy||b===first||b.disabled)return;b.textContent=symbol;b.setAttribute('aria-label',symbol);if(!first){first=b;return;}moves++;const a=first;first=null;if(a.textContent===symbol){pairs++;for(const c of [a,b]){c.disabled=true;c.className='matched';}status();}else{busy=true;status();timer=setTimeout(()=>{for(const c of [a,b]){c.textContent='?';c.setAttribute('aria-label','Hidden card '+(Array.from(board.children).indexOf(c)+1));}busy=false;},750);}};board.append(b);});status();}$('memory-reset').onclick=reset;reset();let score=0,round=0;function puzzle(){const start=1+Math.floor(Math.random()*12),step=2+Math.floor(Math.random()*8),mult=2+Math.floor(Math.random()*2),seq=Array.from({length:5},(_,i)=>round%2?start*mult**i:start+step*i),answer=seq.pop();$('logic-question').textContent=seq.join(' · ')+' · ?';$('logic-options').replaceChildren();$('logic-status').textContent='Score: '+score+'/'+round;shuffle([answer,answer+step,answer+step+1,answer-1]).forEach(v=>{const b=document.createElement('button');b.className='btn';b.textContent=v;b.onclick=()=>{round++;if(v===answer)score++;$('logic-status').textContent=(v===answer?'Correct! ':'Answer: '+answer+'. ')+'Score: '+score+'/'+round;for(const c of $('logic-options').children)c.disabled=true;};$('logic-options').append(b);});}$('logic-next').onclick=puzzle;puzzle();const commands={help:'Commands: about, projects, skills, lab, contact, clear, secret',about:'Manav Sonani — Computer Engineering student.',projects:'DoomBreak · NER-LANDSAFE AI · Java · Data Structures',skills:'C · Java · SQL · HTML/CSS · AI exploration',lab:'You are in the interactive lab.',contact:'Use the contact section to connect.',secret:'Curiosity is the real superpower.'};$('terminal-form').onsubmit=e=>{e.preventDefault();const c=$('terminal-command').value.trim().toLowerCase();$('terminal-output').textContent=c==='clear'?'':Object.prototype.hasOwnProperty.call(commands,c)?'> '+c+'\n'+commands[c]:'Unknown command. Type help.';$('terminal-command').value='';};function theme(v){if(!['blue','violet','mint'].includes(v))v='blue';document.body.dataset.vibe=v;document.querySelectorAll('[data-vibe-choice]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.vibeChoice===v)));try{localStorage.setItem('manav-vibe',v);}catch(e){}}let v='blue';try{v=localStorage.getItem('manav-vibe')||v;}catch(e){}theme(v);document.querySelectorAll('[data-vibe-choice]').forEach(b=>b.onclick=()=>theme(b.dataset.vibeChoice));function scroll(){const max=document.documentElement.scrollHeight-innerHeight;$('scroll-meter').style.width=(max>0?Math.min(100,scrollY/max*100):0)+'%';}addEventListener('scroll',scroll,{passive:true});scroll();})();
-</script>
-<script>
-(() => {
-  const byId = id => document.getElementById(id);
-  const board = byId('choices');
-  const feedback = byId('feedback');
-  const shapes = ['circle', 'square', 'diamond', 'triangle'];
-  let score = 0;
-  for (let i = 0; i < 12; i++) {
-    const tile = document.createElement('button');
-    tile.append(document.createElement('span'));
-    board.append(tile);
+  function calendar() {
+    const today = key(new Date());
+    $("year-label").textContent = year;
+    $("next-year").disabled = year >= new Date().getFullYear();
+    $("prev-year").disabled = year <= 1900;
+    const heat = $("heat");
+    heat.replaceChildren();
+    const start = new Date(year, 0, 1, 12);
+    for (let i = 0; i < start.getDay(); i++) heat.append(document.createElement("span"));
+    for (let d = new Date(start); d.getFullYear() === year; d.setDate(d.getDate() + 1)) {
+      const k = key(d),
+        cell = document.createElement("span"),
+        demo = k < state.first && k <= today;
+      const level = demo ? hash(k + "sample") % 4 : (state.days[k] || []).filter(Boolean).length;
+      cell.className = "cell" + (k === today ? " today" : "");
+      cell.dataset.level = String(level);
+      cell.dataset.demo = String(demo);
+      cell.title =
+        k + " · " + (demo ? "Decorative sample" : k > today ? "Future day" : level + " of 3 tasks");
+      heat.append(cell);
+    }
+    const current = heat.querySelector(".today");
+    const viewport = heat.parentElement;
+    viewport.scrollLeft = current
+      ? current.getBoundingClientRect().left -
+        heat.getBoundingClientRect().left -
+        viewport.clientWidth / 2
+      : 0;
   }
-  function round() {
-    const common = score % shapes.length;
-    const odd = (common + 1 + Math.floor(Math.random() * 3)) % shapes.length;
-    const target = Math.floor(Math.random() * 12);
-    Array.from(board.children).forEach((tile, i) => {
-      const shape = i === target ? odd : common;
-      tile.setAttribute('aria-label', shapes[shape] + ', tile ' + (i+1));
-      tile.firstChild.style.cssText = ['border-radius:50%', '', 'transform:rotate(45deg);width:18px;height:18px','clip-path:polygon(50% 0,100% 100%,0 100%)'][shape];
-      tile.onclick = () => {
-        if (i !== target) {
-          feedback.textContent = 'Look for a different outline. Try again!';
+  function render() {
+    const now = new Date(),
+      k = key(now);
+    lastDay = k;
+    $("daily-date").textContent = now.toLocaleDateString(undefined, { dateStyle: "full" });
+    const tasks = $("daily-tasks");
+    tasks.replaceChildren();
+    const values = state.days[k] || [false, false, false];
+    pools.forEach((pool, i) => {
+      const label = document.createElement("label");
+      label.className = "task";
+      const input = document.createElement("input");
+      input.type = "checkbox";
+      input.checked = !!values[i];
+      input.onchange = () => {
+        if (key(new Date()) !== k) {
+          render();
           return;
         }
-        byId('score').textContent = (++score) + ' / 5';
-        if (score === 5) {
-          for (const tile of board.children) tile.disabled = true;
-          feedback.textContent = 'Five out of five! Take a screen break.';
-          byId('again').hidden = false;
-          byId('again').focus({preventScroll:true});
-        } else {
-          feedback.textContent = 'Nice! Round ' + (score+1) + ' of 5.';
-          round();
-        }
+        values[i] = input.checked;
+        state.days[k] = values;
+        save();
+        progress();
+        calendar();
       };
+      label.append(input, document.createTextNode(pool[hash(k + ":" + i) % pool.length]));
+      tasks.append(label);
     });
+    progress();
+    calendar();
   }
-  byId('again').onclick = () => {
-    score = 0;
-    byId('score').textContent = '0 / 5';
-    for (const tile of board.children) tile.disabled = false;
-    byId('again').hidden = true;
-    feedback.textContent = 'Tap the shape that stands out.';
-    round();
-    board.firstChild.focus({preventScroll:true});
+  function progress() {
+    const complete = (k) => (state.days[k] || []).filter(Boolean).length === 3;
+    let d = new Date(),
+      streak = 0;
+    if (!complete(key(d))) d.setDate(d.getDate() - 1);
+    while (complete(key(d))) {
+      streak++;
+      d.setDate(d.getDate() - 1);
+    }
+    $("lab-streak").textContent = streak;
+    $("lab-total").textContent = Object.keys(state.days).filter(complete).length;
+    $("lab-count").textContent = Object.values(state.days).reduce(
+      (n, v) => n + v.filter(Boolean).length,
+      0,
+    );
+    const n = (state.days[key(new Date())] || []).filter(Boolean).length;
+    $("daily-progress").textContent =
+      n === 3 ? "3 / 3 · Daily mission complete!" : n + " / 3 tasks complete";
+  }
+  $("prev-year").onclick = () => {
+    if (year > 1900) {
+      year--;
+      calendar();
+    }
   };
-  round();
-
-  const bars = byId('bars');
-  const values = [6,3,7,2,5,1,4];
-  values.forEach(() => bars.append(document.createElement('span')));
-  function draw() {
-    values.forEach((n,i) => bars.children[i].style.height = (12*n)+'px');
+  $("next-year").onclick = () => {
+    if (year < new Date().getFullYear()) {
+      year++;
+      calendar();
+    }
+  };
+  render();
+  setInterval(() => {
+    if (key(new Date()) !== lastDay) {
+      year = new Date().getFullYear();
+      render();
+    }
+  }, 1000);
+})();
+(() => {
+  const $ = (id) => document.getElementById(id);
+  const panel = $("panel"),
+    area = $("activity");
+  let timer;
+  function stop() {
+    clearTimeout(timer);
+    area.replaceChildren();
   }
-  draw();
-  let sorted = false;
-  byId('sort').onclick = async function() {
-    if (sorted) {
-      for (let i=values.length-1;i>0;i--) {
-        const j=Math.floor(Math.random()*i);
-        [values[i],values[j]]=[values[j],values[i]];
-      }
-      this.textContent='Sort the bars →';
-      byId('sort-note').textContent='Put the shortest bar first.';
-    } else {
-      this.disabled=true;
-      this.textContent='Sorting…';
-      byId('sort-note').textContent='Swapping neighbors that are out of order.';
-      const animate = !matchMedia('(prefers-reduced-motion: reduce)').matches;
-      for (let end=values.length-1;end>0;end--) {
-        for (let i=0;i<end;i++) {
-          if (values[i]>values[i+1]) {
-            [values[i],values[i+1]]=[values[i+1],values[i]];
-            draw();
-            if (animate) await new Promise(resolve => setTimeout(resolve,210));
+  $("close").onclick = () => panel.close();
+  panel.addEventListener("close", stop);
+  function add(tag, text = "", parent = area) {
+    const node = document.createElement(tag);
+    node.textContent = text;
+    parent.append(node);
+    return node;
+  }
+  function button(text, action, parent = area, cls = "btn") {
+    const el = add("button", text, parent);
+    el.className = cls;
+    el.onclick = action;
+    return el;
+  }
+  function board() {
+    const el = add("div");
+    el.className = "board";
+    return el;
+  }
+  function status(text) {
+    const el = add("strong", text);
+    el.setAttribute("role", "status");
+    return el;
+  }
+  function shuffle(values) {
+    for (let i = values.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [values[i], values[j]] = [values[j], values[i]];
+    }
+    return values;
+  }
+  const random = (n) => Math.floor(Math.random() * n);
+  const themes = {
+    blue: ["Studio", "#d7c7a4"],
+    violet: ["Lavender", "#b995da"],
+    mint: ["Sage", "#8ab995"],
+  };
+  function setTheme(name) {
+    if (!Object.hasOwn(themes, name)) name = "blue";
+    document.documentElement.dataset.theme = name;
+    try {
+      localStorage.setItem("manav-vibe", name);
+    } catch {}
+  }
+  try {
+    setTheme(localStorage.getItem("manav-vibe"));
+  } catch {
+    setTheme("blue");
+  }
+
+  const activities = {
+    theme: [
+      "Choose your atmosphere",
+      "Choose a light color scheme. This browser remembers your preference when storage is available.",
+      () => {
+        function mark() {
+          for (const b of area.children)
+            b.setAttribute(
+              "aria-pressed",
+              String(b.dataset.theme === document.documentElement.dataset.theme),
+            );
+        }
+        for (const [name, [title, color]] of Object.entries(themes)) {
+          const b = button(
+            title,
+            () => {
+              setTheme(name);
+              mark();
+            },
+            area,
+            "choice",
+          );
+          b.dataset.theme = name;
+          const dot = document.createElement("i");
+          dot.style.setProperty("--chip", color);
+          b.prepend(dot);
+        }
+        mark();
+      },
+    ],
+    reflex: [
+      "Reaction test",
+      "Press Start, then wait for the box to turn green and say “Tap now”. Tap it once. Fewer milliseconds means a quicker reaction.",
+      () => {
+        const result = status("Ready when you are.");
+        let start = 0;
+        const tap = button("Wait for green", () => {
+          clearTimeout(timer);
+          const ms = Math.round(performance.now() - start);
+          result.textContent = start
+            ? "Your reaction time was " + ms + " ms."
+            : "Too early. Wait for “Tap now”.";
+          tap.remove();
+          $("restart").focus();
+        });
+        tap.id = "reaction";
+        timer = setTimeout(
+          () => {
+            tap.classList.add("ready");
+            tap.textContent = "Tap now";
+            start = performance.now();
+          },
+          1200 + random(2800),
+        );
+      },
+    ],
+    memory: [
+      "Memory game",
+      "Turn over two tiles per move. Matching letters stay visible. Find all six pairs in as few moves as you can.",
+      () => {
+        const result = status("0 moves · 0 of 6 pairs");
+        const grid = board();
+        let first = null,
+          locked = false,
+          moves = 0,
+          pairs = 0;
+        shuffle([..."ABCDEF".repeat(2)]).forEach((letter, i) => {
+          const tile = button(
+            "?",
+            () => {
+              if (locked || tile === first) return;
+              tile.textContent = letter;
+              tile.setAttribute("aria-label", "Tile " + (i + 1) + ": " + letter);
+              if (!first) {
+                first = tile;
+                return;
+              }
+              moves++;
+              if (first.textContent === letter) {
+                first.disabled = tile.disabled = true;
+                pairs++;
+                first = null;
+              } else {
+                locked = true;
+                timer = setTimeout(() => {
+                  for (const b of [first, tile]) {
+                    b.textContent = "?";
+                    b.setAttribute("aria-label", b.dataset.label);
+                  }
+                  first = null;
+                  locked = false;
+                }, 850);
+              }
+              result.textContent =
+                pairs === 6
+                  ? "All six pairs found in " + moves + " moves."
+                  : moves + " moves · " + pairs + " of 6 pairs";
+            },
+            grid,
+            "",
+          );
+          tile.dataset.label = "Tile " + (i + 1);
+          tile.setAttribute("aria-label", tile.dataset.label);
+        });
+      },
+    ],
+    logic: [
+      "Number puzzle",
+      "Find the pattern and pick the next number. Each right answer earns one point. Play five rounds to get your score.",
+      () => {
+        let score = 0,
+          round = 0;
+        const question = add("h3");
+        const options = board();
+        const result = status("");
+        const next = button("Next puzzle", puzzle);
+        function puzzle() {
+          next.hidden = true;
+          const step = 2 + random(10),
+            base = 1 + random(16),
+            correct = base + step * 4;
+          question.textContent = [0, 1, 2, 3].map((i) => base + i * step).join(" · ") + " · ?";
+          result.textContent = "Round " + ++round + " of 5";
+          options.replaceChildren();
+          for (const n of shuffle([correct, correct - 1, correct + 2, correct + step + 1])) {
+            button(
+              n,
+              () => {
+                const good = n === correct;
+                if (good) score++;
+                for (const b of options.children) b.disabled = true;
+                result.textContent =
+                  (good ? "Correct! " : "Answer: " + correct + ". ") +
+                  "Add " +
+                  step +
+                  " each time. " +
+                  (round === 5 ? "Final score: " : "Score: ") +
+                  score +
+                  "/" +
+                  round;
+                next.hidden = round === 5;
+                (next.hidden ? $("restart") : next).focus();
+              },
+              options,
+              "",
+            );
           }
         }
-      }
-      this.textContent='Shuffle ↻';
-      this.disabled=false;
-      byId('sort-note').textContent='Shortest to tallest. That’s bubble sort!';
-    }
-    sorted=!sorted;
-    draw();
+        puzzle();
+      },
+    ],
+    focus: [
+      "Spot the odd one",
+      "Choose the one shape that differs from the other eleven. Find five odd shapes to finish. Each correct pick earns one point.",
+      () => {
+        const result = status("0 / 5");
+        const grid = board();
+        let score = 0;
+        function round() {
+          const [common, odd] = shuffle([
+            ["●", "circle"],
+            ["▲", "triangle"],
+            ["■", "square"],
+            ["◆", "diamond"],
+          ]);
+          const target = random(12);
+          grid.replaceChildren();
+          for (let i = 0; i < 12; i++) {
+            const [symbol, name] = i === target ? odd : common;
+            const b = button(
+              symbol,
+              () => {
+                if (i !== target) {
+                  result.textContent = "Try another shape. " + score + " / 5";
+                  return;
+                }
+                score++;
+                result.textContent =
+                  score === 5 ? "5 / 5 · You found all five!" : score + " / 5 · Keep going!";
+                if (score === 5) {
+                  grid.replaceChildren();
+                  $("restart").focus();
+                } else {
+                  round();
+                  grid.children[0].focus();
+                }
+              },
+              grid,
+              "",
+            );
+            b.setAttribute("aria-label", name + " " + (i + 1));
+          }
+        }
+        round();
+      },
+    ],
+    sort: [
+      "Sorting demo",
+      "Bubble sort compares neighbors. If the left number is larger, the two swap places. Watch the largest values move to the right.",
+      () => {
+        const values = [6, 3, 7, 2, 5, 1, 4],
+          bars = add("div");
+        bars.id = "bars";
+        const result = status("Sorting…");
+        let swaps = 0,
+          cursor = 0,
+          end = values.length - 1;
+        function draw() {
+          bars.replaceChildren();
+          for (const n of values) add("span", n, bars).style.height = 18 * n + 12 + "px";
+        }
+        function tick() {
+          while (end > 0 && values[cursor] <= values[cursor + 1]) {
+            if (++cursor === end) {
+              cursor = 0;
+              end--;
+            }
+          }
+          const i = end ? cursor : -1;
+          if (i < 0) {
+            result.textContent = "Sorted in " + swaps + " swaps.";
+            return;
+          }
+          result.textContent = "Swap " + values[i] + " and " + values[i + 1];
+          [values[i], values[i + 1]] = [values[i + 1], values[i]];
+          swaps++;
+          if (++cursor === end) {
+            cursor = 0;
+            end--;
+          }
+          draw();
+          timer = setTimeout(tick, 520);
+        }
+        draw();
+        timer = setTimeout(tick, 650);
+      },
+    ],
+    terminal: [
+      "Developer terminal",
+      "Type help and press Enter or Run for a list of commands. For example, type projects to see my work. This is a portfolio demo.",
+      () => {
+        const commands = {
+          help: "about — Who I am\nprojects — What I build\nskills — My tools\nlab — Activities\ncontact — Get in touch\nclear — Clear this window\nsecret — A small surprise",
+          about: "Manav Sonani, computer engineering student in Surat, India.",
+          projects: "DoomBreak · NER-LANDSAFE AI · Java learning projects · Data structures",
+          skills: "C, Java, SQL, HTML, CSS, JavaScript and AI exploration",
+          lab: "Close this window to choose a game or check your daily tasks.",
+          contact: "manavsonani0707@gmail.com",
+          secret: "Curiosity is the real superpower.",
+        };
+        const output = add("pre", "Manav OS / visitor shell\nType help to explore.");
+        output.setAttribute("role", "status");
+        const form = add("form");
+        const input = add("input", "", form);
+        input.setAttribute("aria-label", "Terminal command");
+        input.maxLength = 40;
+        input.placeholder = "help";
+        add("button", "Run", form).className = "btn primary";
+        form.onsubmit = (e) => {
+          e.preventDefault();
+          const key = input.value.trim().toLowerCase() || "help";
+          output.textContent =
+            key === "clear"
+              ? ""
+              : Object.hasOwn(commands, key)
+                ? "> " + key + "\n" + commands[key]
+                : "Unknown command. Try help.";
+          input.value = "";
+          input.focus();
+        };
+        input.focus();
+      },
+    ],
   };
-
-  function showGame() {
-    if (['#memory','#logic'].includes(location.hash)) {
-      document.querySelector('.lab-disclosure').open=true;
-      document.querySelector(location.hash).scrollIntoView();
+  function openActivity(id) {
+    const [name, guide, run] = activities[id];
+    $("panel-name").textContent = name;
+    $("guide").textContent = guide;
+    stop();
+    panel.showModal();
+    if (id === "terminal" || id === "theme") {
+      run();
+      return;
     }
+    function start() {
+      stop();
+      run();
+      button("Restart", start).id = "restart";
+      area.querySelector("button")?.focus({ preventScroll: true });
+    }
+    button("Start", start, area, "btn primary");
   }
-  window.addEventListener('hashchange',showGame);
-  showGame();
-  byId('copy-email').onclick = async () => {
-    const address = document.querySelector('a[href^="mailto:"]:not([href*="?"])').href.slice(7);
-    try {
-      await navigator.clipboard.writeText(address);
-      byId('copy-result').textContent = 'Copied ' + address;
-    } catch {
-      byId('copy-result').textContent = address;
-    }
-  };
+  document
+    .querySelectorAll("[data-open]")
+    .forEach((b) => (b.onclick = () => openActivity(b.dataset.open)));
+  document.addEventListener("visibilitychange", () => {
+    if (document.hidden && $("reaction")) panel.close();
+  });
 })();
 </script>
 </body>
